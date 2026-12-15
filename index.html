@@ -1,0 +1,3157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="兄弟學習基地" />
+  <meta name="theme-color" content="#071B34" />
+  <link rel="apple-touch-icon" href="./2015_Brother_Elephants.jpg" />
+  <title>⚾ 兄弟小象學習基地</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brothers: {
+              navy: '#071B34',
+              deep: '#0D254C',
+              gold: '#FDB913',
+              amber: '#FFD23F',
+              ivory: '#F7F8FC',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 28px -6px rgba(7, 27, 52, 0.08), 0 4px 10px -4px rgba(7, 27, 52, 0.04)',
+            'gold': '0 8px 20px -4px rgba(253, 185, 19, 0.38)',
+            'navy': '0 10px 24px -6px rgba(7, 27, 52, 0.32)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    html, body {
+      background-color: #F7F8FC;
+      background-image:
+        radial-gradient(rgba(7, 27, 52, 0.045) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(253, 185, 19, 0.14) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: #071B34;
+      font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .app-header-safe {
+      padding-top: calc(0.6rem + var(--safe-top));
+      padding-left: calc(0.875rem + var(--safe-left));
+      padding-right: calc(0.875rem + var(--safe-right));
+    }
+
+    .app-main-safe {
+      padding-left: calc(0.875rem + var(--safe-left));
+      padding-right: calc(0.875rem + var(--safe-right));
+      padding-bottom: calc(5.75rem + var(--safe-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .app-main-safe {
+        padding-bottom: calc(2rem + var(--safe-bottom));
+      }
+    }
+
+    .bottom-nav-safe {
+      padding-bottom: calc(0.45rem + var(--safe-bottom));
+      padding-left: calc(0.5rem + var(--safe-left));
+      padding-right: calc(0.5rem + var(--safe-right));
+    }
+
+    /* iPhone Landscape 橫向雙欄最佳化 */
+    @media (orientation: landscape) and (max-height: 540px) {
+      .app-header-safe {
+        padding-top: calc(0.35rem + var(--safe-top));
+        padding-bottom: 0.35rem;
+      }
+      .app-main-safe {
+        padding-bottom: calc(1rem + var(--safe-bottom));
+      }
+      #mobileBottomNav { display: none !important; }
+      #topPillNav { display: flex !important; }
+      .landscape-split-calendar {
+        display: grid !important;
+        grid-template-columns: 52% 48%;
+        gap: 0.75rem;
+        align-items: start;
+      }
+      .landscape-hero-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+      .landscape-compact-cell {
+        min-height: 2.5rem !important;
+        padding: 0.2rem !important;
+      }
+      .landscape-scroll-panel {
+        max-height: calc(100vh - 72px);
+        overflow-y: auto;
+      }
+    }
+
+    /* iPad Landscape 雙欄工作區 */
+    @media (min-width: 1024px) {
+      .ipad-landscape-workspace {
+        display: grid;
+        grid-template-columns: 58% 42%;
+        gap: 1.25rem;
+        align-items: start;
+      }
+      .ipad-sticky-panel {
+        position: sticky;
+        top: 5.5rem;
+      }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall 2.1s ease-in forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-brothers-gold selection:text-brothers-navy">
+
+  <!-- 隱藏的頭像與匯入檔案 Input -->
+  <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+  <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-40 bg-brothers-navy/95 backdrop-blur-md text-white shadow-navy border-b border-brothers-gold/25">
+    <div class="max-w-6xl mx-auto app-header-safe pb-2.5 flex items-center justify-between gap-2">
+      <!-- 品牌 Logo -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-brothers-gold text-brothers-navy font-black flex items-center justify-center text-base shadow-sm">⚾</span>
+        <div class="leading-tight">
+          <div class="font-black text-sm sm:text-base tracking-wide text-white">兄弟小象學習基地</div>
+          <div class="text-[10px] font-bold text-brothers-gold/90 hidden sm:block">CTBC BROTHERS STUDY QUEST</div>
+        </div>
+      </div>
+
+      <!-- iPad & iPhone橫向 頂部膠囊導覽列 -->
+      <nav id="topPillNav" class="hidden md:flex items-center gap-1 bg-white/10 p-1 rounded-full border border-white/15">
+        <button type="button" onclick="switchTab('calendar')" data-tab="calendar" class="top-nav-btn min-h-[40px] px-3.5 rounded-full text-xs font-black transition flex items-center gap-1.5 bg-brothers-gold text-brothers-navy">
+          <span>📅</span><span>複習月曆</span>
+        </button>
+        <button type="button" onclick="switchTab('rewards')" data-tab="rewards" class="top-nav-btn min-h-[40px] px-3.5 rounded-full text-xs font-black transition flex items-center gap-1.5 text-white/80 hover:bg-white/10">
+          <span>🎁</span><span>獎品兌換</span>
+        </button>
+        <button type="button" onclick="switchTab('mom')" data-tab="mom" class="top-nav-btn relative min-h-[40px] px-3.5 rounded-full text-xs font-black transition flex items-center gap-1.5 text-white/80 hover:bg-white/10">
+          <span>👩‍⚖️</span><span>媽媽查核</span>
+          <span class="mom-pending-badge hidden ml-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">0</span>
+        </button>
+        <button type="button" onclick="switchTab('settings')" data-tab="settings" class="top-nav-btn min-h-[40px] px-3.5 rounded-full text-xs font-black transition flex items-center gap-1.5 text-white/80 hover:bg-white/10">
+          <span>⚙️</span><span>設定同步</span>
+        </button>
+      </nav>
+
+      <!-- 右側同步與家長模式按鈕 -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="switchTab('settings')" id="headerSyncPill"
+          class="min-h-[38px] px-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 text-xs font-bold transition active:scale-95">
+          <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="headerSyncText" class="hidden sm:inline text-white/90">本機模式</span>
+        </button>
+
+        <button type="button" onclick="handleMomModeToggle()" id="headerMomBtn"
+          class="min-h-[38px] px-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1 text-xs font-black transition active:scale-95">
+          <span id="headerMomIcon">🔒</span>
+          <span id="headerMomText" class="hidden sm:inline">家長模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容區域 ==================== -->
+  <div class="max-w-6xl mx-auto app-main-safe pt-3.5">
+
+    <!-- ==================== 分頁 1：📅 複習月曆 ==================== -->
+    <main id="tab-calendar" class="tab-panel space-y-4">
+
+      <!-- 頂部雙卡：球員主角卡 + 考試倒數卡 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 landscape-hero-grid">
+        <!-- 球員主角卡 -->
+        <section class="bg-white rounded-[24px] p-4 shadow-soft border border-brothers-navy/10 relative overflow-hidden">
+          <svg class="absolute -right-6 -top-6 w-28 h-28 text-brothers-gold/20 pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="4" />
+            <path d="M22 22 C36 38, 36 62, 22 78" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" />
+            <path d="M78 22 C64 38, 64 62, 78 78" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" />
+          </svg>
+
+          <div class="flex items-center gap-3.5 relative z-10">
+            <button type="button" onclick="triggerAvatarUpload()" title="點擊更換頭像照片"
+              class="group relative shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-[20px] bg-white border-2 border-brothers-navy/20 hover:border-brothers-gold shadow-sm overflow-hidden flex items-center justify-center p-1 transition active:scale-95">
+              <img id="childAvatarImg" src="./2015_Brother_Elephants.jpg" alt="中信兄弟隊徽"
+                class="w-full h-full object-contain rounded-[14px]" />
+              <svg id="childAvatarFallback" class="hidden w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="中信兄弟隊徽">
+                <path d="M50 6 L88 22 V52 C88 74 71 89 50 95 C29 89 12 74 12 52 V22 Z" fill="#071B34" stroke="#FDB913" stroke-width="5" stroke-linejoin="round" />
+                <text x="50" y="64" text-anchor="middle" font-size="44" font-weight="900" fill="#FDB913" font-family="Inter, sans-serif">B</text>
+              </svg>
+              <span class="absolute inset-x-0 bottom-0 bg-brothers-navy/75 text-white text-[10px] font-bold py-0.5 opacity-0 group-hover:opacity-100 transition">更換照片</span>
+            </button>
+
+            <div class="flex-1 min-w-0">
+              <div id="heroDateLabel" class="text-[11px] font-bold text-brothers-navy/60 tracking-wider uppercase"></div>
+              <h1 id="heroTitle" class="text-lg sm:text-xl font-black text-brothers-navy truncate mt-0.5">Elio，今天也要開轟！</h1>
+
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brothers-gold text-brothers-navy text-xs font-black shadow-xs">
+                  <span>★</span><span id="heroCurrentPoints">0</span><span>點</span>
+                </span>
+                <span id="heroLevelBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brothers-navy text-brothers-gold text-xs font-bold shadow-xs">
+                  🏆 Lv.1 練習生
+                </span>
+              </div>
+
+              <div class="mt-2.5">
+                <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+                  <span id="heroNextLevelText">再 15 點升級「新秀小象」</span>
+                  <span id="heroTotalEarnedText" class="text-brothers-navy">生涯 0 點</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="heroLevelBar" class="h-full bg-gradient-to-r from-brothers-gold to-brothers-amber rounded-full transition-all duration-500" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 考試倒數卡 -->
+        <section class="rounded-[24px] p-4 shadow-gold bg-gradient-to-br from-[#FFE259] via-[#FDB913] to-[#F5A600] text-brothers-navy flex flex-col justify-center">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-white/90 shadow-xs flex items-center justify-center text-2xl">⏰</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-black tracking-widest uppercase text-brothers-navy/70">EXAM COUNTDOWN</span>
+                <button type="button" onclick="switchTab('settings')" class="text-xs font-bold text-brothers-navy/75 hover:text-brothers-navy underline">設定日期</button>
+              </div>
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span id="examNameDisplay" class="font-black text-base sm:text-lg">期末考</span>
+                <span class="font-bold text-sm">倒數</span>
+                <span id="examDaysDisplay" class="font-black text-3xl text-rose-600 leading-none">28</span>
+                <span class="font-bold text-sm">天！</span>
+              </div>
+              <div class="flex items-center justify-between text-xs font-bold text-brothers-navy/85 mt-1">
+                <span id="examDateDisplay" class="truncate">考試日：2027-01-12</span>
+                <span id="overallProgressText" class="shrink-0 ml-2">總進度 0/0 (0%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-white/75 rounded-full overflow-hidden mt-2 shadow-inner">
+                <div id="overallProgressBar" class="h-full bg-brothers-navy rounded-full transition-all duration-500" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 主工作區：月曆 + 選定日期任務 -->
+      <div class="ipad-landscape-workspace landscape-split-calendar space-y-4 lg:space-y-0">
+
+        <!-- 左欄：月曆卡片 -->
+        <div class="bg-white rounded-[24px] p-3.5 sm:p-5 shadow-soft border border-brothers-navy/10">
+          <!-- 月份切換與雙操作按鈕 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="changeMonth(-1)" class="min-h-[42px] px-3 rounded-2xl bg-slate-100 hover:bg-amber-100 text-brothers-navy font-black text-xs transition active:scale-95">◀</button>
+              <h2 id="calendarMonthLabel" class="text-base sm:text-lg font-black text-brothers-navy px-1">2026年 12月</h2>
+              <button type="button" onclick="changeMonth(1)" class="min-h-[42px] px-3 rounded-2xl bg-slate-100 hover:bg-amber-100 text-brothers-navy font-black text-xs transition active:scale-95">▶</button>
+              <button type="button" onclick="jumpToToday()" class="min-h-[42px] px-3 rounded-2xl bg-brothers-gold/30 hover:bg-brothers-gold/60 text-brothers-navy font-black text-xs transition active:scale-95">今天</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="openManageSchedulesShortcut()"
+                class="min-h-[42px] px-3.5 rounded-2xl bg-slate-100 hover:bg-amber-100 border border-slate-200 text-brothers-navy font-black text-xs transition active:scale-95 flex items-center gap-1">
+                <span>📋</span><span>管理已設定排程</span>
+              </button>
+              <button type="button" onclick="openAddModal('plan')"
+                class="min-h-[42px] px-3.5 rounded-2xl bg-brothers-navy text-brothers-gold font-black text-xs shadow-navy hover:bg-brothers-deep transition active:scale-95 flex items-center gap-1">
+                <span>＋</span><span>新增複習進度 / 任務</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 星期列 (週日到週六) -->
+          <div class="grid grid-cols-7 gap-1 text-center mb-1.5">
+            <div class="text-xs font-black text-rose-500 py-1">日</div>
+            <div class="text-xs font-black text-brothers-navy/70 py-1">一</div>
+            <div class="text-xs font-black text-brothers-navy/70 py-1">二</div>
+            <div class="text-xs font-black text-brothers-navy/70 py-1">三</div>
+            <div class="text-xs font-black text-brothers-navy/70 py-1">四</div>
+            <div class="text-xs font-black text-brothers-navy/70 py-1">五</div>
+            <div class="text-xs font-black text-brothers-navy/70 py-1">六</div>
+          </div>
+
+          <!-- 日期格線 -->
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+          <!-- 圖例 -->
+          <div class="flex flex-wrap items-center gap-3 mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-bold text-slate-500">
+            <span class="flex items-center gap-1"><span>⭐</span>全數核可</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>待媽媽查核</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#F26B8A] inline-block"></span>國</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#1D63B8] inline-block"></span>數</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#F58220] inline-block"></span>社</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#2E9E5B] inline-block"></span>自</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#8B5CF6] inline-block"></span>英</span>
+          </div>
+        </div>
+
+        <!-- 右欄：選定日期任務清單 -->
+        <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 ipad-sticky-panel landscape-scroll-panel">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 id="selectedDateTitle" class="text-base sm:text-lg font-black text-brothers-navy">12/15 週二</h3>
+                <span id="selectedDateBadge" class="px-2.5 py-0.5 rounded-full bg-brothers-gold/35 text-brothers-navy text-xs font-black">0/0 完成</span>
+              </div>
+              <p class="text-xs text-slate-400 font-medium mt-0.5">寫完後點「我完成了！」，再請媽媽查核給點</p>
+            </div>
+            <button type="button" onclick="openAddModal('single')"
+              class="min-h-[42px] px-3.5 rounded-2xl bg-amber-50 hover:bg-brothers-gold/40 border border-brothers-gold text-brothers-navy font-black text-xs transition active:scale-95 shrink-0">
+              ＋ 單日任務
+            </button>
+          </div>
+
+          <div id="dailyTaskList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 分頁 2：🎁 獎品兌換 ==================== -->
+    <main id="tab-rewards" class="tab-panel hidden space-y-4">
+      <!-- 兄弟計分板橫幅 -->
+      <div class="rounded-[24px] p-5 bg-gradient-to-br from-brothers-navy via-brothers-deep to-[#051224] text-white shadow-navy">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div>
+            <div class="text-[11px] font-bold tracking-widest text-brothers-gold/90 uppercase">BROTHERS REWARD STORE</div>
+            <div class="text-sm font-bold text-white/80 mt-0.5">目前可用點數</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="text-3xl font-black text-brothers-gold">★</span>
+              <span id="rewardCurrentPoints" class="text-5xl font-black text-brothers-gold tracking-tight">0</span>
+              <span class="text-lg font-bold text-brothers-gold/90">點</span>
+            </div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="rewardLevelName" class="text-brothers-gold">🏆 Lv.1 練習生</span>
+              <span>生涯累積：<strong id="rewardTotalEarned" class="text-white">0</strong> 點</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+              <div id="rewardLevelBar" class="h-full bg-brothers-gold rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+            <div id="rewardNextLevelHint" class="text-[11px] text-white/75 font-medium">兌換獎品不會降低生涯等級喔！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 區塊一：⭐ 集點規則與得分標準清單 -->
+      <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-brothers-navy">⭐ 集點規則與得分標準</h2>
+            <p class="text-xs text-slate-500 mt-0.5">清楚了解完成各項學習可以獲得幾點，累積點數換大獎！</p>
+          </div>
+          <button type="button" onclick="openPointRuleModal()"
+            class="min-h-[42px] px-4 rounded-2xl bg-amber-100 hover:bg-brothers-gold/60 border border-brothers-gold text-brothers-navy font-black text-xs transition active:scale-95">
+            ＋ 媽媽新增集點規則
+          </button>
+        </div>
+        <div id="pointRulesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 區塊二：🎁 獎品兌換清單 (自動依點數排序) -->
+      <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-black text-brothers-navy">🎁 獎品兌換清單</h2>
+            <div class="inline-flex bg-slate-100 p-0.5 rounded-full border border-slate-200 text-[11px] font-black">
+              <button type="button" id="sortAscBtn" onclick="setRewardSort('asc')" class="px-2.5 py-1 rounded-full transition">點數：由少到多 ▲</button>
+              <button type="button" id="sortDescBtn" onclick="setRewardSort('desc')" class="px-2.5 py-1 rounded-full transition">點數：由多到少 ▼</button>
+            </div>
+          </div>
+          <button type="button" onclick="openRewardModal()"
+            class="min-h-[42px] px-4 rounded-2xl bg-brothers-navy text-brothers-gold font-black text-xs shadow-sm hover:bg-brothers-deep transition active:scale-95">
+            ＋ 媽媽新增獎品
+          </button>
+        </div>
+        <div id="rewardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- 兌換紀錄 -->
+      <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-black text-brothers-navy">🧾 獎品兌換與點數紀錄</h2>
+          <span class="text-[11px] font-bold text-slate-400">最新 20 筆</span>
+        </div>
+        <div id="redeemHistoryList" class="space-y-2"></div>
+      </div>
+    </main>
+
+    <!-- ==================== 分頁 3：👩‍⚖️ 媽媽查核 (無子分頁，方塊直接輸入) ==================== -->
+    <main id="tab-mom" class="tab-panel hidden space-y-4">
+      <!-- 四格方塊 PIN 碼鎖定畫面 -->
+      <div id="momLockedView" class="bg-white rounded-[24px] p-6 sm:p-8 text-center shadow-soft border border-brothers-navy/10 max-w-md mx-auto">
+        <div class="w-16 h-16 mx-auto rounded-full bg-brothers-navy/10 flex items-center justify-center text-3xl mb-3">🔒</div>
+        <h2 class="text-lg font-black text-brothers-navy mb-1">媽媽查核與管理專區</h2>
+        <p class="text-xs text-slate-500 mb-5 leading-relaxed">輸入 4 位數家長密碼自動解鎖（預設：<strong>1234</strong>）</p>
+        <div class="flex items-center justify-center gap-3 mb-3">
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="密碼第1碼"
+            class="mom-inline-pin w-14 h-14 text-center text-2xl font-black rounded-2xl border-2 border-brothers-navy/25 bg-slate-50 focus:bg-white focus:border-brothers-navy focus:ring-2 focus:ring-brothers-gold focus:outline-none transition" />
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="密碼第2碼"
+            class="mom-inline-pin w-14 h-14 text-center text-2xl font-black rounded-2xl border-2 border-brothers-navy/25 bg-slate-50 focus:bg-white focus:border-brothers-navy focus:ring-2 focus:ring-brothers-gold focus:outline-none transition" />
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="密碼第3碼"
+            class="mom-inline-pin w-14 h-14 text-center text-2xl font-black rounded-2xl border-2 border-brothers-navy/25 bg-slate-50 focus:bg-white focus:border-brothers-navy focus:ring-2 focus:ring-brothers-gold focus:outline-none transition" />
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="密碼第4碼"
+            class="mom-inline-pin w-14 h-14 text-center text-2xl font-black rounded-2xl border-2 border-brothers-navy/25 bg-slate-50 focus:bg-white focus:border-brothers-navy focus:ring-2 focus:ring-brothers-gold focus:outline-none transition" />
+        </div>
+        <div id="momInlinePinError" class="hidden text-xs font-bold text-rose-500 mt-1">密碼錯誤，請重新輸入 4 位數字</div>
+      </div>
+
+      <!-- 解鎖後的媽媽管理面板：五個獨立方塊直接操作 -->
+      <div id="momUnlockedView" class="hidden space-y-4">
+        <!-- 頂部解鎖狀態列 -->
+        <div class="flex items-center justify-between gap-2 bg-brothers-gold/25 border border-brothers-gold rounded-2xl px-4 py-3 shadow-xs">
+          <div class="text-xs sm:text-sm font-black text-brothers-navy">🔓 媽媽模式已解鎖 · 所有管理方塊可直接輸入操作</div>
+          <button type="button" onclick="lockMomMode()" class="min-h-[38px] px-3.5 rounded-xl bg-brothers-navy text-white font-bold text-xs active:scale-95 shrink-0">
+            🔒 鎖定媽媽模式
+          </button>
+        </div>
+
+        <!-- 方塊 1（全寬）：✅ 待媽媽查核任務 -->
+        <section class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div>
+              <h2 class="text-base font-black text-brothers-navy">✅ 待媽媽查核任務</h2>
+              <p class="text-xs text-slate-400">確認孩子完成並訂正後，點擊核可立即發放點數</p>
+            </div>
+            <button type="button" id="approveAllBtn" onclick="approveAllPending()"
+              class="hidden min-h-[42px] px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition active:scale-95 shrink-0">
+              ⚡ 全部一鍵核可
+            </button>
+          </div>
+          <div id="momPendingList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </section>
+
+        <!-- 中排雙欄方塊 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+
+          <!-- 方塊 2：📋 已設定排程管理 -->
+          <section class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-black text-brothers-navy">📋 已設定排程管理</h2>
+                <p class="text-xs text-slate-400">修改區間均分排程、展開調期或刪除排程</p>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" onclick="openAddModal('single')" class="min-h-[38px] px-3 rounded-xl bg-amber-100 text-brothers-navy font-black text-xs active:scale-95">＋ 單日</button>
+                <button type="button" onclick="openAddModal('plan')" class="min-h-[38px] px-3 rounded-xl bg-brothers-navy text-brothers-gold font-black text-xs active:scale-95">＋ 排程</button>
+              </div>
+            </div>
+            <div id="momPlansList" class="space-y-3"></div>
+            <div class="pt-2 border-t border-slate-100">
+              <div class="text-xs font-black text-slate-500 mb-2">✏️ 單日獨立任務</div>
+              <div id="momStandaloneList" class="space-y-2"></div>
+            </div>
+          </section>
+
+          <!-- 方塊 3：⭐ 集點規則設定 (方塊內直接輸入新增) -->
+          <section class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 space-y-3.5">
+            <div>
+              <h2 class="text-base font-black text-brothers-navy">⭐ 集點規則設定</h2>
+              <p class="text-xs text-slate-400">直接輸入學習項目與點數，孩子在「獎品兌換」分頁可隨時查看</p>
+            </div>
+
+            <form onsubmit="submitInlinePointRule(event)" class="p-3 rounded-2xl bg-amber-50/70 border border-brothers-gold/60 space-y-2">
+              <div class="grid grid-cols-12 gap-1.5">
+                <input id="inlineRuleIcon" type="text" value="📘" aria-label="規則圖示"
+                  class="col-span-2 min-h-[42px] text-center text-lg rounded-xl border border-slate-200 bg-white" />
+                <select id="inlineRuleSubject" aria-label="適用科目"
+                  class="col-span-4 min-h-[42px] px-2 rounded-xl border border-slate-200 text-xs font-bold bg-white">
+                  <option value="全科通用">全科通用</option>
+                  <option value="國語">國語</option>
+                  <option value="數學">數學</option>
+                  <option value="社會">社會</option>
+                  <option value="自然">自然</option>
+                  <option value="英文">英文</option>
+                  <option value="好習慣">好習慣</option>
+                </select>
+                <input id="inlineRuleTitle" type="text" required placeholder="規則名稱（如：評量寫一回）"
+                  class="col-span-6 min-h-[42px] px-3 rounded-xl border border-slate-200 text-xs font-medium bg-white" />
+              </div>
+              <div class="grid grid-cols-12 gap-1.5">
+                <input id="inlineRuleDesc" type="text" placeholder="條件說明（選填，如：完成並訂正）"
+                  class="col-span-6 min-h-[42px] px-3 rounded-xl border border-slate-200 text-xs bg-white" />
+                <div class="col-span-3 flex items-center bg-white rounded-xl border border-slate-200 px-2">
+                  <input id="inlineRulePoints" type="number" min="1" value="1" required aria-label="獲得點數"
+                    class="w-full min-h-[40px] text-center text-sm font-black text-brothers-navy focus:outline-none" />
+                  <span class="text-xs font-bold text-slate-400 shrink-0">★</span>
+                </div>
+                <button type="submit"
+                  class="col-span-3 min-h-[42px] rounded-xl bg-brothers-navy text-brothers-gold font-black text-xs shadow-xs active:scale-95">
+                  ＋ 新增
+                </button>
+              </div>
+            </form>
+
+            <div id="momPointRulesList" class="space-y-2"></div>
+          </section>
+        </div>
+
+        <!-- 下排雙欄方塊 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+
+          <!-- 方塊 4：🎁 獎品項目管理 (方塊內直接輸入新增，自動依點數排序) -->
+          <section class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 space-y-3.5">
+            <div>
+              <h2 class="text-base font-black text-brothers-navy">🎁 獎品項目管理</h2>
+              <p class="text-xs text-slate-400">直接新增或編輯獎品，清單已自動依兌換點數由少到多排序</p>
+            </div>
+
+            <form onsubmit="submitInlineReward(event)" class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div class="grid grid-cols-12 gap-1.5">
+                <input id="inlineRewardIcon" type="text" value="🎁" aria-label="獎品圖示"
+                  class="col-span-2 min-h-[42px] text-center text-lg rounded-xl border border-slate-200 bg-white" />
+                <input id="inlineRewardTitle" type="text" required placeholder="獎品名稱（如：看電視 30 分鐘）"
+                  class="col-span-6 min-h-[42px] px-3 rounded-xl border border-slate-200 text-xs font-medium bg-white" />
+                <div class="col-span-4 flex items-center bg-white rounded-xl border border-slate-200 px-2">
+                  <input id="inlineRewardCost" type="number" min="1" value="5" required aria-label="所需點數"
+                    class="w-full min-h-[40px] text-center text-sm font-black text-brothers-navy focus:outline-none" />
+                  <span class="text-xs font-bold text-slate-400 shrink-0">★</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-1.5">
+                <input id="inlineRewardDesc" type="text" placeholder="兌換說明（選填，如：完成當日功課後使用）"
+                  class="col-span-9 min-h-[42px] px-3 rounded-xl border border-slate-200 text-xs bg-white" />
+                <button type="submit"
+                  class="col-span-3 min-h-[42px] rounded-xl bg-brothers-navy text-brothers-gold font-black text-xs shadow-xs active:scale-95">
+                  ＋ 新增
+                </button>
+              </div>
+            </form>
+
+            <div id="momRewardsList" class="space-y-2"></div>
+          </section>
+
+          <!-- 方塊 5：⚡ 臨時加減點 & 紀錄 -->
+          <section class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 space-y-3.5">
+            <div>
+              <h2 class="text-base font-black text-brothers-navy">⚡ 臨時加減點 & 紀錄</h2>
+              <p class="text-xs text-slate-400">小考滿分額外加點或違規扣點，下方同步顯示最新點數異動</p>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div class="grid grid-cols-12 gap-1.5">
+                <input id="manualNoteInput" type="text" placeholder="事由（如：數學小考 100 分！）"
+                  class="col-span-8 min-h-[42px] px-3 rounded-xl border border-slate-200 text-xs font-medium bg-white" />
+                <div class="col-span-4 flex items-center bg-white rounded-xl border border-slate-200 px-2">
+                  <input id="manualDeltaInput" type="number" min="1" value="2" aria-label="調整點數"
+                    class="w-full min-h-[40px] text-center text-sm font-black text-brothers-navy focus:outline-none" />
+                  <span class="text-xs font-bold text-slate-400 shrink-0">★</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="applyQuickPoints(1)"
+                  class="min-h-[42px] rounded-xl bg-brothers-gold hover:bg-brothers-amber text-brothers-navy font-black text-xs shadow-xs active:scale-95">
+                  ＋ 確認加點
+                </button>
+                <button type="button" onclick="applyQuickPoints(-1)"
+                  class="min-h-[42px] rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 font-black text-xs active:scale-95">
+                  － 確認扣點
+                </button>
+              </div>
+            </div>
+
+            <div id="momAllLogsList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 分頁 4：⚙️ 設定同步 ==================== -->
+    <main id="tab-settings" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- Google Apps Script 連線同步 -->
+        <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-black text-brothers-navy">☁️ Google 試算表同步 (Apps Script)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">貼上部署後的網頁應用程式網址（<code class="bg-slate-100 px-1 rounded">/exec</code> 結尾）即可同步。</p>
+            </div>
+            <button type="button" onclick="openCodeGsModal()" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-slate-100 hover:bg-amber-100 text-brothers-navy font-bold text-xs">
+              📄 同步說明
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Apps Script 網頁應用程式網址</label>
+            <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brothers-gold" />
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div>
+              <div class="text-xs font-black text-brothers-navy">自動同步 (Auto-Sync)</div>
+              <div class="text-[11px] text-slate-500">資料異動時自動上傳至試算表</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="autoSyncToggle" type="checkbox" class="sr-only peer" onchange="toggleAutoSync()" />
+              <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brothers-navy"></div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="pullFromSheet(true)"
+              class="min-h-[46px] px-4 rounded-2xl bg-brothers-navy text-brothers-gold font-black text-xs shadow-sm hover:bg-brothers-deep transition active:scale-95">
+              ⬇️ 從試算表載入更新 (Pull)
+            </button>
+            <button type="button" onclick="pushToSheet(true)"
+              class="min-h-[46px] px-4 rounded-2xl bg-brothers-gold text-brothers-navy font-black text-xs shadow-sm hover:bg-brothers-amber transition active:scale-95">
+              ⬆️ 立即上傳至試算表 (Push)
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500 font-bold">連線狀態：</span>
+              <span id="syncStatusDetail" class="font-black text-brothers-navy">本機離線模式</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500 font-bold">最後同步：</span>
+              <span id="syncLastTime" class="font-bold text-slate-700">尚未同步</span>
+            </div>
+            <div id="syncErrorText" class="hidden text-rose-600 font-bold pt-1"></div>
+          </div>
+        </div>
+
+        <!-- 基本資料與頭像設定 -->
+        <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 space-y-4">
+          <h2 class="text-base font-black text-brothers-navy">🧢 基本資料與頭像設定</h2>
+
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-xs font-bold text-brothers-navy">隊徽 / 頭像照片</div>
+            <div class="flex gap-2">
+              <button type="button" onclick="triggerAvatarUpload()" class="min-h-[38px] px-3.5 rounded-xl bg-brothers-navy text-brothers-gold font-bold text-xs active:scale-95">
+                📷 更換照片
+              </button>
+              <button type="button" onclick="resetAvatarToDefault()" class="min-h-[38px] px-3.5 rounded-xl bg-slate-200 text-slate-600 font-bold text-xs active:scale-95">
+                重設預設
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="saveProfileForm(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">孩子暱稱</label>
+              <input id="cfgChildName" type="text" required class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-medium" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">考試名稱</label>
+                <input id="cfgExamName" type="text" required class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-medium" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">考試日期</label>
+                <input id="cfgExamDate" type="date" required class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-medium" />
+              </div>
+            </div>
+            <button type="submit" class="w-full min-h-[46px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-sm shadow-navy active:scale-95">
+              💾 儲存基本資料
+            </button>
+          </form>
+        </div>
+
+        <!-- 家長密碼修改 -->
+        <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 space-y-3">
+          <h2 class="text-base font-black text-brothers-navy">🔐 變更家長密碼</h2>
+          <form onsubmit="submitChangePin(event)" class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">目前密碼</label>
+                <input id="pinOldInput" type="password" inputmode="numeric" maxlength="4" required placeholder="預設 1234"
+                  class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">新密碼 (4位數字)</label>
+                <input id="pinNewInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="4位數字"
+                  class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">確認新密碼</label>
+                <input id="pinConfirmInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="再輸入一次"
+                  class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-bold" />
+              </div>
+            </div>
+            <button type="submit" class="w-full min-h-[44px] rounded-2xl bg-brothers-gold hover:bg-brothers-amber text-brothers-navy font-black text-xs shadow-sm active:scale-95">
+              🔑 儲存新密碼
+            </button>
+          </form>
+        </div>
+
+        <!-- 本機資料備份 -->
+        <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-brothers-navy/10 space-y-3">
+          <h2 class="text-base font-black text-brothers-navy">💾 本機資料備份與還原</h2>
+          <p class="text-xs text-slate-500">可匯出 JSON 備份檔，或匯入先前備份的資料。</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="exportJsonBackup()" class="min-h-[42px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-brothers-navy font-bold text-xs">
+              📤 匯出備份
+            </button>
+            <button type="button" onclick="document.getElementById('importJsonInput').click()" class="min-h-[42px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-brothers-navy font-bold text-xs">
+              📥 匯入還原
+            </button>
+            <button type="button" onclick="confirmResetDemo()" class="min-h-[42px] px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">
+              🔄 重載範例資料
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== iPhone 直向 底部固定導覽列 ==================== -->
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-brothers-navy/10 shadow-[0_-6px_20px_rgba(7,27,52,0.08)] bottom-nav-safe pt-1.5">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button type="button" onclick="switchTab('calendar')" data-tab="calendar" class="bottom-nav-btn min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-black transition bg-brothers-navy text-brothers-gold">
+        <span class="text-lg leading-none">📅</span><span>複習月曆</span>
+      </button>
+      <button type="button" onclick="switchTab('rewards')" data-tab="rewards" class="bottom-nav-btn min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-black transition text-slate-500">
+        <span class="text-lg leading-none">🎁</span><span>獎品兌換</span>
+      </button>
+      <button type="button" onclick="switchTab('mom')" data-tab="mom" class="bottom-nav-btn relative min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-black transition text-slate-500">
+        <span class="text-lg leading-none">👩‍⚖️</span><span>媽媽查核</span>
+        <span class="mom-pending-badge hidden absolute top-1 right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">0</span>
+      </button>
+      <button type="button" onclick="switchTab('settings')" data-tab="settings" class="bottom-nav-btn min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-black transition text-slate-500">
+        <span class="text-lg leading-none">⚙️</span><span>設定同步</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL 1: 新增複習進度 / 單日任務 ==================== -->
+  <div id="addTaskModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-[28px] sm:rounded-[28px] max-h-[90vh] flex flex-col shadow-2xl animate-pop">
+      <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-slate-100">
+        <h3 class="text-base font-black text-brothers-navy">⚾ 新增複習進度 / 任務</h3>
+        <button type="button" onclick="closeModal('addTaskModal')" class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 font-black">✕</button>
+      </div>
+
+      <div class="px-5 pt-3">
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+          <button type="button" id="modeBtn-plan" onclick="setAddModalMode('plan')" class="min-h-[40px] rounded-xl text-xs font-black transition">📚 區間評量自動均分</button>
+          <button type="button" id="modeBtn-single" onclick="setAddModalMode('single')" class="min-h-[40px] rounded-xl text-xs font-black transition">✏️ 單日指定任務</button>
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- 區間均分排程表單 -->
+        <form id="planForm" onsubmit="submitPlanForm(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">選擇科目</label>
+            <div id="planSubjectPills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">評量 / 複習名稱</label>
+            <input id="planTitle" type="text" required placeholder="例如：數學期末評量、國語自修"
+              class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-sm font-medium" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">開始日期</label>
+              <input id="planStartDate" type="date" required oninput="updatePlanPreview()" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">結束日期</label>
+              <input id="planEndDate" type="date" required oninput="updatePlanPreview()" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">單位</label>
+              <select id="planUnit" onchange="updatePlanPreview()" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-bold bg-white">
+                <option value="回">回</option>
+                <option value="頁">頁</option>
+                <option value="單元">單元</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">起始編號</label>
+              <input id="planStartNum" type="number" min="1" value="1" required oninput="updatePlanPreview()" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">總數量</label>
+              <input id="planTotalAmount" type="number" min="1" value="10" required oninput="updatePlanPreview()" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">單次完成獲得點數（★ 點）</label>
+            <input id="planPoints" type="number" min="1" value="1" required oninput="updatePlanPreview()" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-sm font-bold" />
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <div class="text-xs font-black text-brothers-navy">🛌 設定每週休息日（自動跳過）</div>
+            <div id="weeklyRestToggles" class="grid grid-cols-7 gap-1"></div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-brothers-gold/70 space-y-1.5">
+            <div id="planPreviewSummary" class="text-xs font-black text-brothers-navy"></div>
+            <div id="planPreviewList" class="max-h-32 overflow-y-auto space-y-1 text-xs text-slate-700 pr-1"></div>
+          </div>
+
+          <button type="submit" class="w-full min-h-[48px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-sm shadow-navy active:scale-95">
+            確認建立複習排程
+          </button>
+        </form>
+
+        <!-- 單日任務表單 -->
+        <form id="singleForm" onsubmit="submitSingleForm(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">選擇科目</label>
+            <div id="singleSubjectPills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">日期</label>
+            <input id="singleDate" type="date" required class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">任務名稱</label>
+            <input id="singleTitle" type="text" required placeholder="例如：英文課複習" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">詳細內容</label>
+            <input id="singleDetail" type="text" required placeholder="例如：英文課一堂 + 單字練習" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">完成獲得點數（★ 點）</label>
+            <input id="singlePoints" type="number" min="1" value="2" required class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-sm font-bold" />
+          </div>
+          <button type="submit" class="w-full min-h-[48px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-sm shadow-navy active:scale-95">
+            新增單日任務
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: 修改已設定排程 (Edit Plan) ==================== -->
+  <div id="editPlanModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-[28px] sm:rounded-[28px] max-h-[90vh] flex flex-col shadow-2xl animate-pop">
+      <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-slate-100">
+        <h3 class="text-base font-black text-brothers-navy">✏️ 修改複習排程</h3>
+        <button type="button" onclick="closeModal('editPlanModal')" class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 font-black">✕</button>
+      </div>
+
+      <form onsubmit="submitEditPlanForm(event)" class="p-5 overflow-y-auto space-y-3.5">
+        <input id="editPlanId" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">科目</label>
+          <div id="editPlanSubjectPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">排程名稱</label>
+          <input id="editPlanTitle" type="text" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-medium" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">開始日期</label>
+            <input id="editPlanStartDate" type="date" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">結束日期</label>
+            <input id="editPlanEndDate" type="date" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">單位</label>
+            <select id="editPlanUnit" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-bold bg-white">
+              <option value="回">回</option>
+              <option value="頁">頁</option>
+              <option value="單元">單元</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">總數量</label>
+            <input id="editPlanTotalAmount" type="number" min="1" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">單次點數</label>
+            <input id="editPlanPoints" type="number" min="1" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div class="text-xs font-black text-brothers-navy">🛌 每週休息日</div>
+          <div id="editPlanRestToggles" class="grid grid-cols-7 gap-1"></div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-brothers-gold/70 space-y-2">
+          <div class="text-xs font-black text-brothers-navy">📌 儲存後的排程更新方式：</div>
+          <label class="flex items-start gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+            <input type="radio" name="editPlanMode" value="keep_approved" checked class="mt-0.5 accent-brothers-navy" />
+            <span><strong>保留已核可進度，剩餘未完成重新均分</strong>（推薦：已拿到的點數與紀錄完全保留）</span>
+          </label>
+          <label class="flex items-start gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+            <input type="radio" name="editPlanMode" value="regenerate_all" class="mt-0.5 accent-brothers-navy" />
+            <span><strong>全部重新排程</strong>（清空此排程所有舊任務並重新均分）</span>
+          </label>
+          <label class="flex items-start gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+            <input type="radio" name="editPlanMode" value="meta_only" class="mt-0.5 accent-brothers-navy" />
+            <span><strong>僅修改名稱與點數，不動日期</strong>（只更新未核可任務資訊）</span>
+          </label>
+        </div>
+
+        <button type="submit" class="w-full min-h-[48px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-sm shadow-navy active:scale-95">
+          💾 儲存排程修改
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: 編輯單筆任務 ==================== -->
+  <div id="editTaskModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-[28px] p-5 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-black text-brothers-navy">✏️ 編輯 / 調期任務</h3>
+        <button type="button" onclick="closeModal('editTaskModal')" class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <form onsubmit="submitEditTaskForm(event)" class="space-y-3">
+        <input id="editTaskId" type="hidden" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">科目</label>
+            <select id="editTaskSubject" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-bold bg-white">
+              <option value="國語">國語</option>
+              <option value="數學">數學</option>
+              <option value="社會">社會</option>
+              <option value="自然">自然</option>
+              <option value="英文">英文</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">日期（可調期）</label>
+            <input id="editTaskDate" type="date" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">任務名稱</label>
+          <input id="editTaskTitle" type="text" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">詳細內容 / 頁數</label>
+          <input id="editTaskDetail" type="text" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">點數（★ 點）</label>
+          <input id="editTaskPoints" type="number" min="1" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-black" />
+        </div>
+        <button type="submit" class="w-full min-h-[46px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-sm shadow-navy">儲存修改</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: 刪除排程確認 ==================== -->
+  <div id="deletePlanModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-[28px] p-6 shadow-2xl animate-pop">
+      <div class="text-4xl text-center mb-2">🗑️</div>
+      <h3 class="text-base font-black text-brothers-navy text-center mb-1">刪除複習排程</h3>
+      <p id="deletePlanDesc" class="text-xs text-slate-500 text-center mb-4 leading-relaxed"></p>
+      <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 mb-4 cursor-pointer">
+        <input id="deletePlanRemoveApproved" type="checkbox" class="accent-rose-600 w-4 h-4" />
+        <span>連同「媽媽已核可」的歷史任務一併刪除（點數紀錄不受影響）</span>
+      </label>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeModal('deletePlanModal')" class="min-h-[44px] rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs">取消</button>
+        <button type="button" id="deletePlanConfirmBtn" class="min-h-[44px] rounded-2xl bg-rose-600 text-white font-black text-xs">確認刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: 四格方塊 PIN 驗證彈窗 ==================== -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-[28px] p-6 text-center shadow-2xl animate-pop">
+      <div class="text-3xl mb-2">🔐</div>
+      <h3 class="text-base font-black text-brothers-navy mb-1">解鎖媽媽模式</h3>
+      <p class="text-xs text-slate-500 mb-4">請輸入 4 位數家長密碼（預設：<strong>1234</strong>）</p>
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <input type="password" inputmode="numeric" maxlength="1" aria-label="彈窗密碼第1碼"
+          class="modal-pin-box w-12 h-12 text-center text-xl font-black rounded-2xl border-2 border-brothers-navy/25 bg-slate-50 focus:bg-white focus:border-brothers-navy focus:ring-2 focus:ring-brothers-gold focus:outline-none transition" />
+        <input type="password" inputmode="numeric" maxlength="1" aria-label="彈窗密碼第2碼"
+          class="modal-pin-box w-12 h-12 text-center text-xl font-black rounded-2xl border-2 border-brothers-navy/25 bg-slate-50 focus:bg-white focus:border-brothers-navy focus:ring-2 focus:ring-brothers-gold focus:outline-none transition" />
+        <input type="password" inputmode="numeric" maxlength="1" aria-label="彈窗密碼第3碼"
+          class="modal-pin-box w-12 h-12 text-center text-xl font-black rounded-2xl border-2 border-brothers-navy/25 bg-slate-50 focus:bg-white focus:border-brothers-navy focus:ring-2 focus:ring-brothers-gold focus:outline-none transition" />
+        <input type="password" inputmode="numeric" maxlength="1" aria-label="彈窗密碼第4碼"
+          class="modal-pin-box w-12 h-12 text-center text-xl font-black rounded-2xl border-2 border-brothers-navy/25 bg-slate-50 focus:bg-white focus:border-brothers-navy focus:ring-2 focus:ring-brothers-gold focus:outline-none transition" />
+      </div>
+      <div id="pinErrorMsg" class="hidden text-xs font-bold text-rose-500 mb-2">密碼錯誤，請再試一次</div>
+      <button type="button" onclick="closeModal('pinModal')" class="w-full min-h-[42px] mt-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs">取消</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: 新增 / 編輯獎品 ==================== -->
+  <div id="rewardModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-[28px] p-5 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="rewardModalTitle" class="text-base font-black text-brothers-navy">🎁 新增獎品</h3>
+        <button type="button" onclick="closeModal('rewardModal')" class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <form onsubmit="submitRewardForm(event)" class="space-y-3">
+        <input id="rewardEditId" type="hidden" />
+        <div class="grid grid-cols-4 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">圖示</label>
+            <input id="rewardIconInput" type="text" value="🎁" required class="w-full min-h-[44px] text-center text-xl rounded-xl border border-slate-200" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs font-bold text-slate-600 mb-1">獎品名稱</label>
+            <input id="rewardTitleInput" type="text" required placeholder="例如：看電視 30 分鐘" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">說明</label>
+          <input id="rewardDescInput" type="text" placeholder="例如：完成當日功課後使用" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">所需點數（★ 點）</label>
+          <input id="rewardCostInput" type="number" min="1" value="5" required class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-black" />
+        </div>
+        <button type="submit" class="w-full min-h-[48px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-sm shadow-navy">儲存獎品</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6.5: 新增 / 編輯集點規則 ==================== -->
+  <div id="pointRuleModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-[28px] p-5 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="pointRuleModalTitle" class="text-base font-black text-brothers-navy">⭐ 新增集點規則</h3>
+        <button type="button" onclick="closeModal('pointRuleModal')" class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <form onsubmit="submitPointRuleForm(event)" class="space-y-3">
+        <input id="pointRuleEditId" type="hidden" />
+        <div class="grid grid-cols-4 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">圖示</label>
+            <input id="pointRuleIconInput" type="text" value="📘" required class="w-full min-h-[44px] text-center text-xl rounded-xl border border-slate-200" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs font-bold text-slate-600 mb-1">學習項目名稱</label>
+            <input id="pointRuleTitleInput" type="text" required placeholder="例如：評量寫一回、英文課一堂" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">適用科目 / 類別</label>
+            <select id="pointRuleSubjectInput" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-bold bg-white">
+              <option value="全科通用">全科通用</option>
+              <option value="國語">國語</option>
+              <option value="數學">數學</option>
+              <option value="社會">社會</option>
+              <option value="自然">自然</option>
+              <option value="英文">英文</option>
+              <option value="好習慣">好習慣 / 考試獎勵</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">獲得點數（★ 點）</label>
+            <input id="pointRulePointsInput" type="number" min="1" value="1" required class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-black" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">達成條件說明</label>
+          <input id="pointRuleDescInput" type="text" placeholder="例如：完成當日評量並確實訂正錯誤" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <button type="submit" class="w-full min-h-[48px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-sm shadow-navy">儲存集點規則</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 7: 通用確認框 ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-[28px] p-6 text-center shadow-2xl animate-pop">
+      <div id="confirmIcon" class="text-4xl mb-2">🎁</div>
+      <h3 id="confirmTitle" class="text-base font-black text-brothers-navy mb-1">確認操作</h3>
+      <p id="confirmMessage" class="text-xs text-slate-500 mb-5 leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeModal('confirmModal')" class="min-h-[44px] rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs">取消</button>
+        <button type="button" id="confirmOkBtn" class="min-h-[44px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-xs">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 8: Code.gs 同步說明 ==================== -->
+  <div id="codeGsModal" class="hidden fixed inset-0 z-50 bg-brothers-navy/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-[28px] p-5 shadow-2xl animate-pop space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-brothers-navy">📄 Google Apps Script 同步說明</h3>
+        <button type="button" onclick="closeModal('codeGsModal')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        本網頁的「集點規則清單」、「家長密碼」與「獎品排序」皆會自動儲存在試算表的 <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">Config</code> 分頁中，<strong>完全相容您原有的 Code.gs</strong>，不需重新修改或重新部署試算表腳本！
+      </p>
+      <button type="button" onclick="closeModal('codeGsModal')" class="w-full min-h-[44px] rounded-2xl bg-brothers-navy text-brothers-gold font-black text-xs">我知道了</button>
+    </div>
+  </div>
+
+  <!-- Toast 通知容器 -->
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. 常數與預設資料
+    // =========================================================================
+    const STORAGE_DATA_KEY = 'brothers_study_data_v3';
+    const STORAGE_AVATAR_KEY = 'brothers_study_avatar';
+    const STORAGE_GAS_URL_KEY = 'brothers_study_gas_url';
+    const STORAGE_AUTOSYNC_KEY = 'brothers_study_autosync';
+    const DEFAULT_AVATAR_SRC = './2015_Brother_Elephants.jpg';
+
+    const SUBJECTS = {
+      '國語': { short: '國', color: '#F26B8A' },
+      '數學': { short: '數', color: '#1D63B8' },
+      '社會': { short: '社', color: '#F58220' },
+      '自然': { short: '自', color: '#2E9E5B' },
+      '英文': { short: '英', color: '#8B5CF6' },
+    };
+
+    const LEVELS = [
+      { level: 1, name: '練習生', min: 0 },
+      { level: 2, name: '新秀小象', min: 15 },
+      { level: 3, name: '猛象先發', min: 35 },
+      { level: 4, name: '全壘打王', min: 60 },
+      { level: 5, name: '總冠軍MVP', min: 100 },
+    ];
+
+    const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+
+    const DEFAULT_POINT_RULES = [
+      { id: 'rule_1', icon: '📘', subject: '全科通用', title: '評量寫一回 / 每日進度', points: 1, description: '按時完成當日評量進度並確實訂正' },
+      { id: 'rule_2', icon: '🔤', subject: '英文', title: '英文課一堂', points: 2, description: '專心完成英文課程與課後複習練習' },
+      { id: 'rule_3', icon: '💯', subject: '好習慣', title: '學校小考 / 考卷 95 分以上', points: 3, description: '考前有認真複習並達到高分目標' },
+      { id: 'rule_4', icon: '⚡', subject: '好習慣', title: '主動完成複習（媽媽免催促）', points: 1, description: '自己看月曆進度完成，不用提醒加碼送' },
+    ];
+
+    // =========================================================================
+    // 2. 狀態變數
+    // =========================================================================
+    let appData = {
+      config: {
+        childName: 'Elio',
+        examName: '期末考',
+        examDate: '2027-01-12',
+        momPin: '1234',
+        currentPoints: 0,
+        totalEarnedPoints: 0,
+        pointRulesJson: JSON.stringify(DEFAULT_POINT_RULES),
+        updatedAt: new Date().toISOString(),
+      },
+      plans: [],
+      tasks: [],
+      rewards: [],
+      pointRules: [...DEFAULT_POINT_RULES],
+      logs: [],
+    };
+
+    let gasUrl = '';
+    let autoSyncEnabled = true;
+    let pushDebounceTimer = null;
+    let isMomMode = false;
+    let activeTab = 'calendar';
+    let rewardSortOrder = 'asc'; // 'asc' = 由少到多, 'desc' = 由多到少
+
+    let todayStr = formatDateYMD(new Date());
+    let selectedDate = todayStr;
+    let calendarYear = new Date().getFullYear();
+    let calendarMonth = new Date().getMonth();
+
+    let planSelectedSubject = '數學';
+    let singleSelectedSubject = '英文';
+    let weeklyRestDays = new Set([0]);
+    let editPlanSelectedSubject = '數學';
+    let editPlanRestDays = new Set();
+    let afterPinCallback = null;
+
+    // =========================================================================
+    // 3. 嚴格本地日期工具函式 (避免 UTC 時區偏移)
+    // =========================================================================
+    function formatDateYMD(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseYMD(ymd) {
+      const parts = String(ymd || '').split('-').map(Number);
+      if (parts.length < 3 || !parts[0]) return new Date();
+      return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+    }
+
+    function addDaysYMD(ymd, delta) {
+      const dt = parseYMD(ymd);
+      dt.setDate(dt.getDate() + delta);
+      return formatDateYMD(dt);
+    }
+
+    function formatShortMD(ymd) {
+      const dt = parseYMD(ymd);
+      return `${dt.getMonth() + 1}/${dt.getDate()} 週${WEEKDAYS_ZH[dt.getDay()]}`;
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 4. 頭像處理 (預設圖 + 點擊上傳自動壓縮 + SVG Fallback)
+    // =========================================================================
+    function initAvatar() {
+      const img = document.getElementById('childAvatarImg');
+      const fallback = document.getElementById('childAvatarFallback');
+      if (!img || !fallback) return;
+      const saved = localStorage.getItem(STORAGE_AVATAR_KEY);
+
+      img.onerror = () => {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      };
+      img.onload = () => {
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      };
+      img.src = saved || DEFAULT_AVATAR_SRC;
+    }
+
+    function triggerAvatarUpload() {
+      const el = document.getElementById('avatarFileInput');
+      if (el) el.click();
+    }
+
+    function resetAvatarToDefault() {
+      localStorage.removeItem(STORAGE_AVATAR_KEY);
+      initAvatar();
+      showToast('已重設為預設中信兄弟隊徽');
+    }
+
+    // =========================================================================
+    // 5. 初始資料與本機儲存 (含舊版欄位自動相容升級)
+    // =========================================================================
+    function createSampleData() {
+      const t0 = todayStr;
+      const tPlus1 = addDaysYMD(t0, 1);
+      const tPlus2 = addDaysYMD(t0, 2);
+      const examDt = addDaysYMD(t0, 28);
+      const planId = 'plan_sample_math';
+
+      return {
+        config: {
+          childName: 'Elio',
+          examName: '期末考',
+          examDate: examDt,
+          momPin: '1234',
+          currentPoints: 4,
+          totalEarnedPoints: 4,
+          pointRulesJson: JSON.stringify(DEFAULT_POINT_RULES),
+          updatedAt: new Date().toISOString(),
+        },
+        plans: [
+          {
+            id: planId,
+            subject: '數學',
+            title: '數學期末評量',
+            unit: '回',
+            totalAmount: 3,
+            startDate: t0,
+            endDate: tPlus2,
+            restDays: '',
+            pointsPerTask: 1,
+            createdAt: new Date().toISOString(),
+          }
+        ],
+        tasks: [
+          { id: 't_s1', planId, date: t0, subject: '數學', title: '數學期末評量', detail: '第 1 回', points: 1, status: 'approved', completedAt: new Date().toISOString(), approvedAt: new Date().toISOString() },
+          { id: 't_s2', planId: '', date: t0, subject: '英文', title: '英文課複習', detail: '英文課一堂 + 單字練習', points: 2, status: 'waiting_review', completedAt: new Date().toISOString(), approvedAt: '' },
+          { id: 't_s3', planId: '', date: t0, subject: '國語', title: '國語自修複習', detail: '第 1～2 頁', points: 1, status: 'pending', completedAt: '', approvedAt: '' },
+          { id: 't_s4', planId, date: tPlus1, subject: '數學', title: '數學期末評量', detail: '第 2 回', points: 1, status: 'pending', completedAt: '', approvedAt: '' },
+          { id: 't_s5', planId, date: tPlus2, subject: '數學', title: '數學期末評量', detail: '第 3 回', points: 1, status: 'pending', completedAt: '', approvedAt: '' },
+        ],
+        rewards: [
+          { id: 'rew_1', title: '看電視 30 分鐘', cost: 5, icon: '📺', description: '完成當日學校功課後即可使用' },
+          { id: 'rew_2', title: '玩 Switch / 平板 30 分鐘', cost: 10, icon: '🎮', description: '假日或完成當日進度後兌換' },
+          { id: 'rew_3', title: '週末棒球打擊場 / 公園放電', cost: 15, icon: '⚾', description: '週末帶去大魯閣或公園練球' },
+          { id: 'rew_4', title: '挑選一包寶可夢 / 球員卡包', cost: 20, icon: '🃏', description: '任選一包喜愛的卡包' },
+        ],
+        pointRules: [...DEFAULT_POINT_RULES],
+        logs: [
+          { id: 'log_1', timestamp: new Date().toISOString(), type: 'earn', title: '數學期末評量 第 1 回', pointsDelta: 1, balanceAfter: 4 },
+        ],
+      };
+    }
+
+    function parsePointRulesFromConfig(cfg, fallbackArray) {
+      if (Array.isArray(fallbackArray) && fallbackArray.length > 0) return fallbackArray;
+      if (cfg && cfg.pointRulesJson) {
+        try {
+          const arr = JSON.parse(cfg.pointRulesJson);
+          if (Array.isArray(arr)) return arr;
+        } catch (e) {}
+      }
+      return [...DEFAULT_POINT_RULES];
+    }
+
+    function normalizeTaskStatus(s) {
+      if (s === 'todo') return 'pending';
+      if (s === 'pending' && false) return 'waiting_review';
+      return s || 'pending';
+    }
+
+    function loadLocalState() {
+      gasUrl = localStorage.getItem(STORAGE_GAS_URL_KEY) || '';
+      const autoRaw = localStorage.getItem(STORAGE_AUTOSYNC_KEY);
+      autoSyncEnabled = autoRaw === null ? true : autoRaw === 'true';
+
+      const raw = localStorage.getItem(STORAGE_DATA_KEY) || localStorage.getItem('brothers_study_data_v2');
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const rules = parsePointRulesFromConfig(parsed.config, parsed.pointRules);
+          appData = {
+            config: { ...appData.config, ...(parsed.config || {}), pointRulesJson: JSON.stringify(rules) },
+            plans: Array.isArray(parsed.plans) ? parsed.plans : [],
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks.map(t => ({ ...t, status: normalizeTaskStatus(t.status) })) : [],
+            rewards: Array.isArray(parsed.rewards) ? parsed.rewards : [],
+            pointRules: rules,
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          };
+          return;
+        } catch (e) {}
+      }
+      appData = createSampleData();
+      saveLocalState(false);
+    }
+
+    function saveLocalState(triggerAutoPush = true) {
+      appData.config.pointRulesJson = JSON.stringify(appData.pointRules || []);
+      appData.config.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+      } catch (e) {}
+      if (triggerAutoPush && gasUrl && autoSyncEnabled) {
+        clearTimeout(pushDebounceTimer);
+        pushDebounceTimer = setTimeout(() => { pushToSheet(false); }, 900);
+      }
+    }
+
+    // =========================================================================
+    // 6. Google Apps Script 試算表同步
+    // =========================================================================
+    function updateSyncBadges(status, detailText, errText = '') {
+      const dot = document.getElementById('headerSyncDot');
+      const hText = document.getElementById('headerSyncText');
+      const detail = document.getElementById('syncStatusDetail');
+      const errEl = document.getElementById('syncErrorText');
+      if (!dot || !hText || !detail || !errEl) return;
+
+      if (status === 'connected') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        hText.textContent = '已同步';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
+        hText.textContent = '同步中...';
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        hText.textContent = '同步異常';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        hText.textContent = '本機模式';
+      }
+
+      detail.textContent = detailText;
+      if (errText) {
+        errEl.textContent = `錯誤：${errText}`;
+        errEl.classList.remove('hidden');
+      } else {
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function saveGasUrlFromInput() {
+      const inp = document.getElementById('gasUrlInput');
+      if (inp) {
+        gasUrl = inp.value.trim();
+        localStorage.setItem(STORAGE_GAS_URL_KEY, gasUrl);
+      }
+    }
+
+    function toggleAutoSync() {
+      const tgl = document.getElementById('autoSyncToggle');
+      if (tgl) {
+        autoSyncEnabled = tgl.checked;
+        localStorage.setItem(STORAGE_AUTOSYNC_KEY, String(autoSyncEnabled));
+        showToast(autoSyncEnabled ? '已開啟自動同步' : '已關閉自動同步');
+      }
+    }
+
+    async function pullFromSheet(showFeedback = false) {
+      if (showFeedback) saveGasUrlFromInput();
+      if (!gasUrl) {
+        updateSyncBadges('offline', '本機離線模式');
+        if (showFeedback) showToast('請先輸入 Google Apps Script 網址', 'error');
+        return;
+      }
+
+      updateSyncBadges('syncing', '正在從試算表下載...');
+      try {
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${gasUrl}${sep}action=getAll&t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json.status !== 'ok' || !json.data) throw new Error(json.message || '回傳格式不正確');
+
+        const d = json.data;
+        const isSheetEmpty = (!d.config || !d.config.childName) && (!d.plans || d.plans.length === 0) && (!d.tasks || d.tasks.length === 0);
+        if (isSheetEmpty) {
+          updateSyncBadges('connected', '試算表目前為空（保留本機資料）');
+          if (showFeedback) showToast('試算表目前為空，保留本機資料；可點「立即上傳」初始化試算表');
+          return;
+        }
+
+        const rules = parsePointRulesFromConfig(d.config, d.pointRules);
+        appData = {
+          config: { ...appData.config, ...(d.config || {}), pointRulesJson: JSON.stringify(rules) },
+          plans: Array.isArray(d.plans) ? d.plans : [],
+          tasks: Array.isArray(d.tasks) ? d.tasks.map(t => ({ ...t, status: normalizeTaskStatus(t.status) })) : [],
+          rewards: Array.isArray(d.rewards) ? d.rewards : [],
+          pointRules: rules,
+          logs: Array.isArray(d.logs) ? d.logs : [],
+        };
+        appData.config.currentPoints = Number(appData.config.currentPoints) || 0;
+        appData.config.totalEarnedPoints = Number(appData.config.totalEarnedPoints) || 0;
+
+        saveLocalState(false);
+        const lastEl = document.getElementById('syncLastTime');
+        if (lastEl) lastEl.textContent = new Date().toLocaleTimeString('zh-TW');
+        updateSyncBadges('connected', '已連線試算表（載入完成）');
+        renderAll();
+        if (showFeedback) showToast('⬇️ 已從 Google 試算表載入最新資料！');
+      } catch (err) {
+        updateSyncBadges('error', '載入失敗（使用本機快取）', err.message);
+        if (showFeedback) showToast('⚠️ 載入失敗，請確認網址與部署權限設為「所有人」', 'error');
+      }
+    }
+
+    async function pushToSheet(showFeedback = false) {
+      if (showFeedback) saveGasUrlFromInput();
+      if (!gasUrl) {
+        if (showFeedback) showToast('請先輸入 Google Apps Script 網址', 'error');
+        return;
+      }
+
+      appData.config.pointRulesJson = JSON.stringify(appData.pointRules || []);
+      updateSyncBadges('syncing', '正在上傳至試算表...');
+      try {
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveAll', data: appData }),
+          redirect: 'follow',
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json.status !== 'ok') throw new Error(json.message || '寫入失敗');
+
+        const lastEl = document.getElementById('syncLastTime');
+        if (lastEl) lastEl.textContent = new Date().toLocaleTimeString('zh-TW');
+        updateSyncBadges('connected', '已連線試算表（上傳完成）');
+        if (showFeedback) showToast('⬆️ 已成功上傳並同步至試算表！');
+      } catch (err) {
+        updateSyncBadges('error', '上傳失敗（已儲存在本機）', err.message);
+        if (showFeedback) showToast('⚠️ 上傳失敗，請檢查網路或 Apps Script 權限', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 7. 分頁切換與四格 PIN 驗證 (優先獨立綁定，永不卡死)
+    // =========================================================================
+    function getLevelInfo(totalEarned) {
+      let cur = LEVELS[0];
+      let next = null;
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (totalEarned >= LEVELS[i].min) {
+          cur = LEVELS[i];
+          next = LEVELS[i + 1] || null;
+        }
+      }
+      return { cur, next };
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      document.querySelectorAll('.top-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = `top-nav-btn relative min-h-[40px] px-3.5 rounded-full text-xs font-black transition flex items-center gap-1.5 ${
+          isActive ? 'bg-brothers-gold text-brothers-navy shadow-sm' : 'text-white/80 hover:bg-white/10'
+        }`;
+      });
+
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = `bottom-nav-btn relative min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-black transition ${
+          isActive ? 'bg-brothers-navy text-brothers-gold shadow-sm' : 'text-slate-500'
+        }`;
+      });
+
+      renderAll();
+    }
+
+    function openManageSchedulesShortcut() {
+      switchTab('mom');
+      if (!isMomMode) {
+        setTimeout(() => {
+          const firstBox = document.querySelector('.mom-inline-pin');
+          if (firstBox) firstBox.focus();
+        }, 80);
+      }
+    }
+
+    function handleMomModeToggle() {
+      if (isMomMode) {
+        lockMomMode();
+      } else if (activeTab === 'mom') {
+        const firstBox = document.querySelector('.mom-inline-pin');
+        if (firstBox) firstBox.focus();
+      } else {
+        openPinModal();
+      }
+    }
+
+    function lockMomMode() {
+      isMomMode = false;
+      showToast('🔒 已鎖定媽媽模式');
+      renderAll();
+    }
+
+    function bindFourBoxPinGroup(selector, errorId, onSuccess) {
+      const boxes = Array.from(document.querySelectorAll(selector));
+      if (boxes.length === 0) return;
+
+      const clearAll = () => boxes.forEach(b => { b.value = ''; });
+
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', () => {
+          const digit = box.value.replace(/\D/g, '').slice(-1);
+          box.value = digit;
+          const errEl = document.getElementById(errorId);
+          if (errEl) errEl.classList.add('hidden');
+
+          if (digit && idx < boxes.length - 1) {
+            boxes[idx + 1].focus();
+          }
+
+          const code = boxes.map(b => b.value).join('');
+          if (code.length === boxes.length) {
+            const expected = String(appData.config.momPin || '1234').slice(0, 4);
+            if (code === expected) {
+              clearAll();
+              onSuccess();
+            } else {
+              if (errEl) errEl.classList.remove('hidden');
+              setTimeout(() => {
+                clearAll();
+                boxes[0].focus();
+              }, 260);
+            }
+          }
+        });
+
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            boxes[idx - 1].value = '';
+            boxes[idx - 1].focus();
+          }
+        });
+      });
+    }
+
+    function openPinModal(cb = null) {
+      afterPinCallback = cb;
+      document.querySelectorAll('.modal-pin-box').forEach(b => { b.value = ''; });
+      const err = document.getElementById('pinErrorMsg');
+      if (err) err.classList.add('hidden');
+      const modal = document.getElementById('pinModal');
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => {
+        const first = document.querySelector('.modal-pin-box');
+        if (first) first.focus();
+      }, 80);
+    }
+
+    // =========================================================================
+    // 8. 安全渲染總指揮 (每個區塊獨立 try/catch 隔離保護)
+    // =========================================================================
+    function renderAll() {
+      try { renderHeroAndHeader(); } catch (e) { console.error('Hero render error:', e); }
+      try { renderCalendar(); } catch (e) { console.error('Calendar render error:', e); }
+      try { renderDailyTasks(); } catch (e) { console.error('DailyTasks render error:', e); }
+      try { renderRewardsTab(); } catch (e) { console.error('Rewards render error:', e); }
+      try { renderMomTab(); } catch (e) { console.error('MomTab render error:', e); }
+      try { renderSettingsTab(); } catch (e) { console.error('Settings render error:', e); }
+    }
+
+    function renderHeroAndHeader() {
+      const momBtn = document.getElementById('headerMomBtn');
+      const momIcon = document.getElementById('headerMomIcon');
+      const momText = document.getElementById('headerMomText');
+      if (momBtn && momIcon && momText) {
+        if (isMomMode) {
+          momBtn.className = 'min-h-[38px] px-3 rounded-full bg-brothers-gold text-brothers-navy flex items-center gap-1 text-xs font-black transition active:scale-95 shadow-sm';
+          momIcon.textContent = '🔓';
+          momText.textContent = '媽媽查核中';
+        } else {
+          momBtn.className = 'min-h-[38px] px-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center gap-1 text-xs font-black transition active:scale-95';
+          momIcon.textContent = '🔒';
+          momText.textContent = '家長模式';
+        }
+      }
+
+      const waitingCount = (appData.tasks || []).filter(t => t.status === 'waiting_review').length;
+      document.querySelectorAll('.mom-pending-badge').forEach(el => {
+        if (waitingCount > 0) {
+          el.textContent = waitingCount;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      const now = new Date();
+      document.getElementById('heroDateLabel').textContent =
+        `BROTHERS QUEST · ${now.getMonth() + 1}/${now.getDate()} (週${WEEKDAYS_ZH[now.getDay()]})`;
+      document.getElementById('heroTitle').textContent = `${appData.config.childName || 'Elio'}，今天也要開轟！`;
+      document.getElementById('heroCurrentPoints').textContent = appData.config.currentPoints || 0;
+      document.getElementById('heroTotalEarnedText').textContent = `生涯 ${appData.config.totalEarnedPoints || 0} 點`;
+
+      const { cur, next } = getLevelInfo(appData.config.totalEarnedPoints || 0);
+      document.getElementById('heroLevelBadge').textContent = `🏆 Lv.${cur.level} ${cur.name}`;
+      if (next) {
+        const need = next.min - (appData.config.totalEarnedPoints || 0);
+        const pct = Math.min(100, Math.max(0, Math.round((((appData.config.totalEarnedPoints || 0) - cur.min) / (next.min - cur.min)) * 100)));
+        document.getElementById('heroNextLevelText').textContent = `再 ${need} 點升級「${next.name}」`;
+        document.getElementById('heroLevelBar').style.width = `${pct}%`;
+      } else {
+        document.getElementById('heroNextLevelText').textContent = '已達最高榮耀！總冠軍 MVP 👑';
+        document.getElementById('heroLevelBar').style.width = '100%';
+      }
+
+      document.getElementById('examNameDisplay').textContent = appData.config.examName || '期末考';
+      document.getElementById('examDateDisplay').textContent = `考試日：${appData.config.examDate || '未設定'}`;
+      if (appData.config.examDate) {
+        const diff = Math.ceil((parseYMD(appData.config.examDate) - parseYMD(todayStr)) / 86400000);
+        document.getElementById('examDaysDisplay').textContent = Math.max(0, diff);
+      }
+
+      const totalT = (appData.tasks || []).length;
+      const doneT = (appData.tasks || []).filter(t => t.status === 'approved').length;
+      const pctT = totalT > 0 ? Math.round((doneT / totalT) * 100) : 0;
+      document.getElementById('overallProgressText').textContent = `總進度 ${doneT}/${totalT} (${pctT}%)`;
+      document.getElementById('overallProgressBar').style.width = `${pctT}%`;
+    }
+
+    // =========================================================================
+    // 9. 月曆與當日任務清單渲染
+    // =========================================================================
+    function changeMonth(delta) {
+      calendarMonth += delta;
+      if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
+      if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
+      renderCalendar();
+    }
+
+    function jumpToToday() {
+      const now = new Date();
+      calendarYear = now.getFullYear();
+      calendarMonth = now.getMonth();
+      selectedDate = todayStr;
+      renderCalendar();
+      renderDailyTasks();
+    }
+
+    function selectDate(ymd) {
+      selectedDate = ymd;
+      renderCalendar();
+      renderDailyTasks();
+    }
+
+    function renderCalendar() {
+      const monthLabel = document.getElementById('calendarMonthLabel');
+      const grid = document.getElementById('calendar-grid');
+      if (!monthLabel || !grid) return;
+
+      monthLabel.textContent = `${calendarYear}年 ${calendarMonth + 1}月`;
+      grid.innerHTML = '';
+
+      const firstDow = new Date(calendarYear, calendarMonth, 1).getDay();
+      const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+
+      const tasksByDate = {};
+      (appData.tasks || []).forEach(t => {
+        if (!t || !t.date) return;
+        if (!tasksByDate[t.date]) tasksByDate[t.date] = [];
+        tasksByDate[t.date].push(t);
+      });
+
+      for (let i = 0; i < firstDow; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'min-h-[52px] md:min-h-[76px] landscape-compact-cell';
+        grid.appendChild(blank);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const ymd = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const list = tasksByDate[ymd] || [];
+        const isToday = ymd === todayStr;
+        const isSel = ymd === selectedDate;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.date = ymd;
+        btn.onclick = () => selectDate(ymd);
+
+        let cls = 'min-h-[52px] md:min-h-[76px] landscape-compact-cell rounded-2xl p-1 md:p-1.5 flex flex-col items-center md:items-stretch justify-between transition border-2 relative ';
+        if (isSel) cls += 'bg-brothers-gold/30 border-brothers-navy shadow-xs';
+        else if (isToday) cls += 'bg-amber-50 border-brothers-gold';
+        else cls += 'bg-slate-50/80 border-transparent hover:bg-amber-50/60';
+        btn.className = cls;
+
+        const allApproved = list.length > 0 && list.every(t => t.status === 'approved');
+        const hasWaiting = list.some(t => t.status === 'waiting_review');
+
+        let statusBadge = '';
+        if (allApproved) statusBadge = '<span class="text-[11px] leading-none">⭐</span>';
+        else if (hasWaiting) statusBadge = '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'w-full flex items-center justify-between px-0.5';
+        topRow.innerHTML = `
+          <span class="text-xs font-black ${isSel ? 'text-brothers-navy' : isToday ? 'text-rose-600' : 'text-slate-700'}">${day}</span>
+          ${statusBadge}
+        `;
+        btn.appendChild(topRow);
+
+        if (list.length > 0) {
+          const dotsWrap = document.createElement('div');
+          dotsWrap.className = 'flex md:hidden items-center justify-center gap-0.5 flex-wrap';
+          list.slice(0, 4).forEach(t => {
+            const c = (SUBJECTS[t.subject] || SUBJECTS['數學']).color;
+            const d = document.createElement('span');
+            d.className = 'w-1.5 h-1.5 rounded-full';
+            d.style.backgroundColor = t.status === 'approved' ? '#10B981' : c;
+            dotsWrap.appendChild(d);
+          });
+          btn.appendChild(dotsWrap);
+
+          const chipsWrap = document.createElement('div');
+          chipsWrap.className = 'hidden md:flex flex-col gap-0.5 w-full mt-1 overflow-hidden';
+          list.slice(0, 2).forEach(t => {
+            const info = SUBJECTS[t.subject] || SUBJECTS['數學'];
+            const chip = document.createElement('div');
+            chip.className = 'text-[10px] font-bold text-white rounded-md px-1 py-0.5 truncate text-left leading-tight';
+            chip.style.backgroundColor = t.status === 'approved' ? '#10B981' : info.color;
+            chip.textContent = `${info.short} ${t.detail || t.title}`;
+            chipsWrap.appendChild(chip);
+          });
+          if (list.length > 2) {
+            const more = document.createElement('div');
+            more.className = 'text-[9px] font-bold text-slate-400 text-left px-1';
+            more.textContent = `+${list.length - 2} 項`;
+            chipsWrap.appendChild(more);
+          }
+          btn.appendChild(chipsWrap);
+        }
+
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderDailyTasks() {
+      const listEl = document.getElementById('dailyTaskList');
+      if (!listEl) return;
+      const dayTasks = (appData.tasks || []).filter(t => t.date === selectedDate);
+      const approvedCnt = dayTasks.filter(t => t.status === 'approved').length;
+
+      document.getElementById('selectedDateTitle').textContent = formatShortMD(selectedDate);
+      document.getElementById('selectedDateBadge').textContent = `${approvedCnt}/${dayTasks.length} 完成`;
+
+      if (dayTasks.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+            <div class="text-3xl mb-1.5">⚾</div>
+            <div class="text-sm font-bold text-slate-500">這一天沒有排定複習任務</div>
+            <div class="text-xs text-slate-400 mt-1">可以好好休息，或點上方新增進度！</div>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      dayTasks.forEach(task => {
+        const info = SUBJECTS[task.subject] || SUBJECTS['數學'];
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-[20px] bg-white border-2 border-slate-100 hover:border-brothers-gold/60 transition shadow-xs space-y-2';
+
+        let actionHtml = '';
+        if (task.status === 'pending') {
+          actionHtml = `
+            <button type="button" data-action="complete" data-id="${escapeHtml(task.id)}"
+              class="min-h-[42px] px-4 rounded-2xl bg-brothers-gold hover:bg-brothers-amber text-brothers-navy font-black text-xs shadow-sm transition active:scale-95 shrink-0">
+              ⚾ 我完成了！
+            </button>`;
+        } else if (task.status === 'waiting_review') {
+          actionHtml = `
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 font-black text-xs">⏳ 待媽媽查核</span>
+              <div class="flex items-center gap-2">
+                ${isMomMode ? `<button type="button" data-action="approve" data-id="${escapeHtml(task.id)}" class="text-xs font-black text-emerald-600 underline">✅ 核可給點</button>` : ''}
+                <button type="button" data-action="undo" data-id="${escapeHtml(task.id)}" class="text-[11px] font-bold text-slate-400 hover:text-brothers-navy underline">取消標記</button>
+              </div>
+            </div>`;
+        } else {
+          actionHtml = `
+            <span class="px-3 py-2 rounded-2xl bg-emerald-100 text-emerald-700 font-black text-xs shrink-0">
+              ✅ 已核可 (+${task.points}★)
+            </span>`;
+        }
+
+        const momEditRow = isMomMode ? `
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" data-action="edit-task" data-id="${escapeHtml(task.id)}"
+              class="min-h-[34px] px-3 rounded-xl bg-slate-100 hover:bg-amber-100 text-brothers-navy font-bold text-xs">
+              ✏️ 編輯 / 調期
+            </button>
+            <button type="button" data-action="delete-task" data-id="${escapeHtml(task.id)}"
+              class="min-h-[34px] px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">
+              🗑️ 刪除
+            </button>
+          </div>` : '';
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-white font-black text-base shadow-xs" style="background-color:${info.color}">
+              ${info.short}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-black text-sm text-brothers-navy truncate">${escapeHtml(task.title)}</span>
+                <span class="px-1.5 py-0.5 rounded-md bg-amber-50 text-brothers-navy font-bold text-[10px] border border-brothers-gold/60">+${task.points}★</span>
+              </div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5 truncate">${escapeHtml(task.detail)}</div>
+            </div>
+            ${actionHtml}
+          </div>
+          ${momEditRow}
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function setTaskWaiting(taskId) {
+      const t = (appData.tasks || []).find(x => x.id === taskId);
+      if (!t || t.status !== 'pending') return;
+      t.status = 'waiting_review';
+      t.completedAt = new Date().toISOString();
+      saveLocalState(true);
+      renderAll();
+      showToast('⚾ 已送出！請媽媽裁判查核加點');
+    }
+
+    function undoTaskWaiting(taskId) {
+      const t = (appData.tasks || []).find(x => x.id === taskId);
+      if (!t || t.status !== 'waiting_review') return;
+      t.status = 'pending';
+      t.completedAt = '';
+      saveLocalState(true);
+      renderAll();
+      showToast('已取消標記，回到進行中');
+    }
+
+    // =========================================================================
+    // 10. 新增排程與均分演算法
+    // =========================================================================
+    function openAddModal(mode = 'plan') {
+      document.getElementById('planStartDate').value = selectedDate;
+      document.getElementById('planEndDate').value = addDaysYMD(selectedDate, 9);
+      document.getElementById('singleDate').value = selectedDate;
+      renderSubjectPills('plan');
+      renderSubjectPills('single');
+      renderWeeklyRestToggles();
+      setAddModalMode(mode);
+      updatePlanPreview();
+      document.getElementById('addTaskModal').classList.remove('hidden');
+    }
+
+    function setAddModalMode(mode) {
+      const isPlan = mode === 'plan';
+      document.getElementById('planForm').classList.toggle('hidden', !isPlan);
+      document.getElementById('singleForm').classList.toggle('hidden', isPlan);
+      document.getElementById('modeBtn-plan').className = `min-h-[40px] rounded-xl text-xs font-black transition ${isPlan ? 'bg-brothers-navy text-brothers-gold shadow-sm' : 'text-slate-500'}`;
+      document.getElementById('modeBtn-single').className = `min-h-[40px] rounded-xl text-xs font-black transition ${!isPlan ? 'bg-brothers-navy text-brothers-gold shadow-sm' : 'text-slate-500'}`;
+    }
+
+    function renderSubjectPills(type) {
+      const box = document.getElementById(type === 'plan' ? 'planSubjectPills' : 'singleSubjectPills');
+      const sel = type === 'plan' ? planSelectedSubject : singleSelectedSubject;
+      box.innerHTML = '';
+      Object.keys(SUBJECTS).forEach(subj => {
+        const info = SUBJECTS[subj];
+        const active = subj === sel;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `min-h-[38px] px-3 rounded-full text-xs font-black transition border-2 ${active ? 'text-white shadow-xs' : 'bg-white text-slate-600 border-slate-200'}`;
+        if (active) { btn.style.backgroundColor = info.color; btn.style.borderColor = info.color; }
+        btn.textContent = `${info.short} · ${subj}`;
+        btn.onclick = () => {
+          if (type === 'plan') planSelectedSubject = subj;
+          else singleSelectedSubject = subj;
+          renderSubjectPills(type);
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderWeeklyRestToggles() {
+      const box = document.getElementById('weeklyRestToggles');
+      box.innerHTML = '';
+      WEEKDAYS_ZH.forEach((lbl, idx) => {
+        const rest = weeklyRestDays.has(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `min-h-[38px] rounded-xl text-xs font-black border transition ${rest ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-slate-600 border-slate-200'}`;
+        btn.textContent = lbl;
+        btn.onclick = () => {
+          if (weeklyRestDays.has(idx)) weeklyRestDays.delete(idx);
+          else weeklyRestDays.add(idx);
+          renderWeeklyRestToggles();
+          updatePlanPreview();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function generateSplitItems(startDate, endDate, unit, startNum, totalAmount, restSet) {
+      if (!startDate || !endDate || startDate > endDate) return { activeDays: [], items: [] };
+      const activeDays = [];
+      let cur = startDate;
+      let guard = 0;
+      while (cur <= endDate && guard < 366) {
+        const dt = parseYMD(cur);
+        if (!restSet.has(dt.getDay())) activeDays.push(cur);
+        cur = addDaysYMD(cur, 1);
+        guard++;
+      }
+
+      const items = [];
+      if (activeDays.length === 0) return { activeDays, items };
+
+      if (totalAmount >= activeDays.length) {
+        const base = Math.floor(totalAmount / activeDays.length);
+        const rem = totalAmount % activeDays.length;
+        let cursor = startNum;
+        activeDays.forEach((d, idx) => {
+          const cnt = base + (idx < rem ? 1 : 0);
+          const from = cursor;
+          const to = cursor + cnt - 1;
+          cursor = to + 1;
+          items.push({ date: d, detail: from === to ? `第 ${from} ${unit}` : `第 ${from}–${to} ${unit}` });
+        });
+      } else {
+        for (let i = 0; i < totalAmount; i++) {
+          const dayIdx = totalAmount === 1 ? 0 : Math.round((i * (activeDays.length - 1)) / (totalAmount - 1));
+          items.push({ date: activeDays[dayIdx], detail: `第 ${startNum + i} ${unit}` });
+        }
+      }
+      return { activeDays, items };
+    }
+
+    function updatePlanPreview() {
+      const startDate = document.getElementById('planStartDate').value;
+      const endDate = document.getElementById('planEndDate').value;
+      const unit = document.getElementById('planUnit').value;
+      const startNum = Math.max(1, parseInt(document.getElementById('planStartNum').value, 10) || 1);
+      const totalAmount = Math.max(1, parseInt(document.getElementById('planTotalAmount').value, 10) || 1);
+      const points = Math.max(1, parseInt(document.getElementById('planPoints').value, 10) || 1);
+
+      const { activeDays, items } = generateSplitItems(startDate, endDate, unit, startNum, totalAmount, weeklyRestDays);
+      const sumEl = document.getElementById('planPreviewSummary');
+      const listEl = document.getElementById('planPreviewList');
+
+      if (activeDays.length === 0) {
+        sumEl.textContent = '⚠️ 請確認日期區間，目前沒有可用學習日';
+        listEl.innerHTML = '';
+        return;
+      }
+      sumEl.textContent = `共 ${activeDays.length} 個學習日，均分為 ${items.length} 個任務（全完成得 ${items.length * points} ★）`;
+      listEl.innerHTML = items.map(it =>
+        `<div class="flex justify-between py-1 border-b border-brothers-gold/25 last:border-0">
+          <span class="font-bold text-brothers-navy">${formatShortMD(it.date)}</span>
+          <span>${escapeHtml(it.detail)} (+${points}★)</span>
+        </div>`
+      ).join('');
+    }
+
+    function submitPlanForm(e) {
+      e.preventDefault();
+      const title = document.getElementById('planTitle').value.trim();
+      const startDate = document.getElementById('planStartDate').value;
+      const endDate = document.getElementById('planEndDate').value;
+      const unit = document.getElementById('planUnit').value;
+      const startNum = Math.max(1, parseInt(document.getElementById('planStartNum').value, 10) || 1);
+      const totalAmount = Math.max(1, parseInt(document.getElementById('planTotalAmount').value, 10) || 1);
+      const points = Math.max(1, parseInt(document.getElementById('planPoints').value, 10) || 1);
+
+      const { items } = generateSplitItems(startDate, endDate, unit, startNum, totalAmount, weeklyRestDays);
+      if (items.length === 0) { showToast('沒有可排程的學習日', 'error'); return; }
+
+      const planId = uid('plan');
+      appData.plans.push({
+        id: planId,
+        subject: planSelectedSubject,
+        title,
+        unit,
+        totalAmount,
+        startDate,
+        endDate,
+        restDays: [...weeklyRestDays].join(','),
+        pointsPerTask: points,
+        createdAt: new Date().toISOString(),
+      });
+
+      items.forEach((it, idx) => {
+        appData.tasks.push({
+          id: uid(`t${idx}`),
+          planId,
+          date: it.date,
+          subject: planSelectedSubject,
+          title,
+          detail: it.detail,
+          points,
+          status: 'pending',
+          completedAt: '',
+          approvedAt: '',
+        });
+      });
+
+      saveLocalState(true);
+      closeModal('addTaskModal');
+      selectedDate = items[0].date;
+      const dt = parseYMD(selectedDate);
+      calendarYear = dt.getFullYear();
+      calendarMonth = dt.getMonth();
+      renderAll();
+      showToast(`📚 已建立「${title}」共 ${items.length} 天進度！`);
+    }
+
+    function submitSingleForm(e) {
+      e.preventDefault();
+      const dtStr = document.getElementById('singleDate').value;
+      appData.tasks.push({
+        id: uid('t'),
+        planId: '',
+        date: dtStr,
+        subject: singleSelectedSubject,
+        title: document.getElementById('singleTitle').value.trim(),
+        detail: document.getElementById('singleDetail').value.trim(),
+        points: Math.max(1, parseInt(document.getElementById('singlePoints').value, 10) || 1),
+        status: 'pending',
+        completedAt: '',
+        approvedAt: '',
+      });
+      saveLocalState(true);
+      closeModal('addTaskModal');
+      selectedDate = dtStr;
+      renderAll();
+      showToast('✏️ 已新增單日任務！');
+    }
+
+    // =========================================================================
+    // 11. 獎品兌換與集點規則分頁渲染
+    // =========================================================================
+    function setRewardSort(order) {
+      rewardSortOrder = order;
+      renderRewardsTab();
+    }
+
+    function renderRewardsTab() {
+      const curPts = appData.config.currentPoints || 0;
+      const totPts = appData.config.totalEarnedPoints || 0;
+      document.getElementById('rewardCurrentPoints').textContent = curPts;
+      document.getElementById('rewardTotalEarned').textContent = totPts;
+
+      const { cur, next } = getLevelInfo(totPts);
+      document.getElementById('rewardLevelName').textContent = `🏆 Lv.${cur.level} ${cur.name}`;
+      if (next) {
+        const pct = Math.min(100, Math.max(0, Math.round(((totPts - cur.min) / (next.min - cur.min)) * 100)));
+        document.getElementById('rewardLevelBar').style.width = `${pct}%`;
+        document.getElementById('rewardNextLevelHint').textContent = `再累積 ${next.min - totPts} 點升級「${next.name}」（兌換不降等）`;
+      } else {
+        document.getElementById('rewardLevelBar').style.width = '100%';
+        document.getElementById('rewardNextLevelHint').textContent = '已達最高等級 總冠軍 MVP 👑';
+      }
+
+      // 區塊一：集點規則清單
+      const rulesGrid = document.getElementById('pointRulesGrid');
+      const rules = appData.pointRules || [];
+      if (rules.length === 0) {
+        rulesGrid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">尚未設定集點規則</div>`;
+      } else {
+        rulesGrid.innerHTML = '';
+        rules.forEach(rule => {
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-2xl bg-amber-50/70 border border-brothers-gold/60 flex items-start justify-between gap-2.5';
+          card.innerHTML = `
+            <div class="flex items-start gap-2.5 min-w-0">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-white border border-brothers-gold/50 flex items-center justify-center text-xl shadow-2xs">
+                ${escapeHtml(rule.icon || '⭐')}
+              </div>
+              <div class="min-w-0">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-brothers-navy text-brothers-gold text-[10px] font-black mb-1">${escapeHtml(rule.subject || '全科通用')}</span>
+                <div class="font-black text-sm text-brothers-navy leading-snug">${escapeHtml(rule.title)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(rule.description || '')}</div>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-full bg-brothers-gold text-brothers-navy font-black text-xs shadow-2xs">+${rule.points} ★</span>
+              ${isMomMode ? `<button type="button" data-action="edit-rule" data-id="${escapeHtml(rule.id)}" class="text-[11px] font-bold text-slate-500 hover:text-brothers-navy underline">編輯</button>` : ''}
+            </div>
+          `;
+          rulesGrid.appendChild(card);
+        });
+      }
+
+      // 排序按鈕狀態
+      const ascBtn = document.getElementById('sortAscBtn');
+      const descBtn = document.getElementById('sortDescBtn');
+      ascBtn.className = `px-2.5 py-1 rounded-full transition ${rewardSortOrder === 'asc' ? 'bg-brothers-navy text-brothers-gold' : 'text-slate-500'}`;
+      descBtn.className = `px-2.5 py-1 rounded-full transition ${rewardSortOrder === 'desc' ? 'bg-brothers-navy text-brothers-gold' : 'text-slate-500'}`;
+
+      // 區塊二：獎品清單 (依點數自動排序)
+      const grid = document.getElementById('rewardsGrid');
+      const sortedRewards = [...(appData.rewards || [])].sort((a, b) => {
+        const diff = (Number(a.cost) || 0) - (Number(b.cost) || 0);
+        return rewardSortOrder === 'asc' ? diff : -diff;
+      });
+
+      if (sortedRewards.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">尚未設定獎品</div>`;
+      } else {
+        grid.innerHTML = '';
+        sortedRewards.forEach(r => {
+          const can = curPts >= r.cost;
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-[22px] bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-white shadow-xs flex items-center justify-center text-2xl border border-slate-100">${escapeHtml(r.icon || '🎁')}</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-sm text-brothers-navy">${escapeHtml(r.title)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(r.description || '')}</div>
+                <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-brothers-navy/10 text-brothers-navy font-black text-xs">需要 ${r.cost} ★ 點</span>
+              </div>
+            </div>
+            <button type="button" ${can ? `data-action="redeem" data-id="${escapeHtml(r.id)}"` : 'disabled'}
+              class="w-full min-h-[44px] rounded-2xl text-xs font-black transition ${can
+                ? 'bg-brothers-gold hover:bg-brothers-amber text-brothers-navy shadow-sm active:scale-95'
+                : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+              ${can ? '🎁 我要兌換' : `還差 ${r.cost - curPts} 點`}
+            </button>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      // 兌換與點數紀錄
+      const histEl = document.getElementById('redeemHistoryList');
+      const logs = appData.logs || [];
+      if (logs.length === 0) {
+        histEl.innerHTML = `<div class="text-center py-5 text-xs text-slate-400">尚無紀錄</div>`;
+      } else {
+        histEl.innerHTML = '';
+        [...logs].reverse().slice(0, 20).forEach(log => {
+          const dtText = log.timestamp ? new Date(log.timestamp).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+          const isPlus = Number(log.pointsDelta) >= 0;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-100';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-brothers-navy truncate">${escapeHtml(log.title)}</div>
+              <div class="text-[11px] text-slate-400">${dtText} · 餘額 ${log.balanceAfter} ★</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-black ${isPlus ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'}">
+              ${isPlus ? '+' : ''}${log.pointsDelta} ★
+            </span>
+          `;
+          histEl.appendChild(row);
+        });
+      }
+    }
+
+    function confirmRedeem(rewardId) {
+      const r = (appData.rewards || []).find(x => x.id === rewardId);
+      if (!r || appData.config.currentPoints < r.cost) return;
+      showConfirmModal(
+        r.icon || '🎁',
+        '確定要兌換嗎？',
+        `即將花費 ${r.cost} ★ 兌換「${r.title}」，兌換後剩餘 ${appData.config.currentPoints - r.cost} ★。`,
+        () => {
+          appData.config.currentPoints -= r.cost;
+          appData.logs.push({
+            id: uid('log'),
+            timestamp: new Date().toISOString(),
+            type: 'redeem',
+            title: `兌換：${r.title}`,
+            pointsDelta: -r.cost,
+            balanceAfter: appData.config.currentPoints,
+          });
+          saveLocalState(true);
+          renderAll();
+          triggerConfetti();
+          showToast(`🎉 兌換成功！「${r.title}」`);
+        }
+      );
+    }
+
+    // =========================================================================
+    // 12. 媽媽查核與管理分頁 (全部五個方塊直接顯示)
+    // =========================================================================
+    function renderMomTab() {
+      const lockedEl = document.getElementById('momLockedView');
+      const unlockedEl = document.getElementById('momUnlockedView');
+      if (!lockedEl || !unlockedEl) return;
+
+      lockedEl.classList.toggle('hidden', isMomMode);
+      unlockedEl.classList.toggle('hidden', !isMomMode);
+      if (!isMomMode) {
+        document.querySelectorAll('.mom-inline-pin').forEach(b => { b.value = ''; });
+        const err = document.getElementById('momInlinePinError');
+        if (err) err.classList.add('hidden');
+        return;
+      }
+
+      // 1. 待查核任務方塊
+      const waiting = (appData.tasks || []).filter(t => t.status === 'waiting_review').sort((a, b) => a.date.localeCompare(b.date));
+      const wBox = document.getElementById('momPendingList');
+      document.getElementById('approveAllBtn').classList.toggle('hidden', waiting.length === 0);
+
+      if (waiting.length === 0) {
+        wBox.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400 bg-slate-50 rounded-2xl">目前沒有待查核的任務 🎉</div>`;
+      } else {
+        wBox.innerHTML = '';
+        waiting.forEach(t => {
+          const info = SUBJECTS[t.subject] || SUBJECTS['數學'];
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-2xl bg-amber-50/70 border border-brothers-gold/60 space-y-2.5';
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center text-white font-black text-xs" style="background-color:${info.color}">${info.short}</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-bold text-slate-500">${formatShortMD(t.date)}</div>
+                <div class="font-black text-sm text-brothers-navy truncate">${escapeHtml(t.title)} · ${escapeHtml(t.detail)}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-action="reject" data-id="${escapeHtml(t.id)}" class="min-h-[42px] rounded-xl bg-white border border-slate-200 text-slate-600 font-bold text-xs">↩️ 退回重寫</button>
+              <button type="button" data-action="approve" data-id="${escapeHtml(t.id)}" class="min-h-[42px] rounded-xl bg-emerald-600 text-white font-black text-xs shadow-xs">✅ 核可 (+${t.points}★)</button>
+            </div>
+          `;
+          wBox.appendChild(row);
+        });
+      }
+
+      // 2. 已設定排程管理方塊
+      const pBox = document.getElementById('momPlansList');
+      const plans = appData.plans || [];
+      if (plans.length === 0) {
+        pBox.innerHTML = `<div class="text-center py-5 text-xs text-slate-400 bg-slate-50 rounded-2xl">尚無區間複習排程，點右上角「＋ 排程」建立</div>`;
+      } else {
+        pBox.innerHTML = '';
+        plans.forEach(p => {
+          const pTasks = (appData.tasks || []).filter(t => t.planId === p.id).sort((a, b) => a.date.localeCompare(b.date));
+          const done = pTasks.filter(t => t.status === 'approved').length;
+          const pct = pTasks.length > 0 ? Math.round((done / pTasks.length) * 100) : 0;
+          const info = SUBJECTS[p.subject] || SUBJECTS['數學'];
+          const restTxt = p.restDays ? p.restDays.split(',').filter(x => x !== '').map(i => `週${WEEKDAYS_ZH[Number(i)]}`).join('、') : '無休息日';
+
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center text-white font-black text-xs" style="background-color:${info.color}">${info.short}</span>
+                <div class="min-w-0">
+                  <div class="font-black text-sm text-brothers-navy truncate">${escapeHtml(p.title)}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${p.startDate} ～ ${p.endDate} · 共 ${p.totalAmount} ${escapeHtml(p.unit)} · 每次 +${p.pointsPerTask} ★</div>
+                  <div class="text-[11px] text-slate-400">休息日：${restTxt} · 進度 ${done}/${pTasks.length} (${pct}%)</div>
+                </div>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" data-action="edit-plan" data-id="${escapeHtml(p.id)}" class="min-h-[36px] px-2.5 rounded-xl bg-brothers-navy text-brothers-gold font-black text-xs active:scale-95">✏️ 修改排程</button>
+                <button type="button" data-action="delete-plan" data-id="${escapeHtml(p.id)}" class="min-h-[36px] px-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-black text-xs active:scale-95">🗑️ 刪除整組</button>
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
+            </div>
+            <details class="text-xs">
+              <summary class="cursor-pointer font-bold text-brothers-navy/80 hover:text-brothers-navy select-none py-0.5">
+                展開每日明細 / 單獨改期 (${pTasks.length} 筆)
+              </summary>
+              <div class="mt-2 space-y-1.5 max-h-44 overflow-y-auto pr-1">
+                ${pTasks.map(tk => `
+                  <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-slate-100">
+                    <div class="min-w-0 truncate">
+                      <span class="font-bold text-brothers-navy">${formatShortMD(tk.date)}</span>
+                      <span class="text-slate-600 ml-1">${escapeHtml(tk.detail)}</span>
+                    </div>
+                    <div class="flex gap-1 shrink-0">
+                      <button type="button" data-action="edit-task" data-id="${escapeHtml(tk.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-brothers-navy font-bold text-[11px]">改期</button>
+                      <button type="button" data-action="delete-task" data-id="${escapeHtml(tk.id)}" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold text-[11px]">刪</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+          `;
+          pBox.appendChild(card);
+        });
+      }
+
+      // 單日獨立任務清單
+      const sBox = document.getElementById('momStandaloneList');
+      const standalones = (appData.tasks || []).filter(t => !t.planId).sort((a, b) => a.date.localeCompare(b.date));
+      if (standalones.length === 0) {
+        sBox.innerHTML = `<div class="text-center py-3 text-xs text-slate-400">尚無單日獨立任務</div>`;
+      } else {
+        sBox.innerHTML = '';
+        standalones.forEach(tk => {
+          const info = SUBJECTS[tk.subject] || SUBJECTS['數學'];
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70';
+          row.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-white font-black text-xs" style="background-color:${info.color}">${info.short}</span>
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-brothers-navy truncate">${formatShortMD(tk.date)} · ${escapeHtml(tk.title)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(tk.detail)} (+${tk.points}★)</div>
+              </div>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" data-action="edit-task" data-id="${escapeHtml(tk.id)}" class="min-h-[34px] px-2.5 rounded-xl bg-white border border-slate-200 text-brothers-navy font-bold text-xs">修改</button>
+              <button type="button" data-action="delete-task" data-id="${escapeHtml(tk.id)}" class="min-h-[34px] px-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">刪</button>
+            </div>
+          `;
+          sBox.appendChild(row);
+        });
+      }
+
+      // 3. 集點規則方塊清單
+      const mrBox = document.getElementById('momPointRulesList');
+      mrBox.innerHTML = '';
+      (appData.pointRules || []).forEach(rule => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-xl">${escapeHtml(rule.icon || '⭐')}</span>
+            <div class="min-w-0">
+              <div class="font-black text-xs sm:text-sm text-brothers-navy truncate">[${escapeHtml(rule.subject || '全科通用')}] ${escapeHtml(rule.title)}</div>
+              <div class="text-[11px] font-bold text-amber-700">+${rule.points} ★ ${rule.description ? `· ${escapeHtml(rule.description)}` : ''}</div>
+            </div>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" data-action="edit-rule" data-id="${escapeHtml(rule.id)}" class="min-h-[34px] px-2.5 rounded-xl bg-white border border-slate-200 text-brothers-navy font-bold text-xs">編輯</button>
+            <button type="button" data-action="delete-rule" data-id="${escapeHtml(rule.id)}" class="min-h-[34px] px-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">刪</button>
+          </div>
+        `;
+        mrBox.appendChild(row);
+      });
+
+      // 4. 獎品管理方塊清單 (自動依點數由少到多排序)
+      const rBox = document.getElementById('momRewardsList');
+      rBox.innerHTML = '';
+      const sortedMomRewards = [...(appData.rewards || [])].sort((a, b) => (Number(a.cost) || 0) - (Number(b.cost) || 0));
+      sortedMomRewards.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-xl">${escapeHtml(r.icon || '🎁')}</span>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-brothers-navy truncate">${escapeHtml(r.title)}</div>
+              <div class="text-[11px] font-black text-amber-700">${r.cost} ★ 點</div>
+            </div>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" data-action="edit-reward" data-id="${escapeHtml(r.id)}" class="min-h-[34px] px-2.5 rounded-xl bg-white border border-slate-200 text-brothers-navy font-bold text-xs">編輯</button>
+            <button type="button" data-action="delete-reward" data-id="${escapeHtml(r.id)}" class="min-h-[34px] px-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">刪</button>
+          </div>
+        `;
+        rBox.appendChild(row);
+      });
+
+      // 5. 點數異動紀錄
+      const allLogsBox = document.getElementById('momAllLogsList');
+      const logs = appData.logs || [];
+      if (logs.length === 0) {
+        allLogsBox.innerHTML = `<div class="text-center py-5 text-xs text-slate-400">尚無紀錄</div>`;
+      } else {
+        allLogsBox.innerHTML = '';
+        [...logs].reverse().slice(0, 20).forEach(log => {
+          const dtText = log.timestamp ? new Date(log.timestamp).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+          const isPlus = Number(log.pointsDelta) >= 0;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-bold text-xs text-brothers-navy truncate">${escapeHtml(log.title)}</div>
+              <div class="text-[10px] text-slate-400">${dtText} · 餘額 ${log.balanceAfter} ★</div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-black ${isPlus ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'}">
+              ${isPlus ? '+' : ''}${log.pointsDelta} ★
+            </span>
+          `;
+          allLogsBox.appendChild(row);
+        });
+      }
+    }
+
+    // 媽媽方塊行內表單送出
+    function submitInlinePointRule(e) {
+      e.preventDefault();
+      if (!Array.isArray(appData.pointRules)) appData.pointRules = [];
+      const title = document.getElementById('inlineRuleTitle').value.trim();
+      if (!title) return;
+      const obj = {
+        id: uid('rule'),
+        icon: document.getElementById('inlineRuleIcon').value.trim() || '📘',
+        subject: document.getElementById('inlineRuleSubject').value,
+        title,
+        description: document.getElementById('inlineRuleDesc').value.trim(),
+        points: Math.max(1, parseInt(document.getElementById('inlineRulePoints').value, 10) || 1),
+      };
+      appData.pointRules.push(obj);
+      document.getElementById('inlineRuleTitle').value = '';
+      document.getElementById('inlineRuleDesc').value = '';
+      saveLocalState(true);
+      renderAll();
+      showToast(`⭐ 已新增集點規則「${obj.title}」`);
+    }
+
+    function submitInlineReward(e) {
+      e.preventDefault();
+      const title = document.getElementById('inlineRewardTitle').value.trim();
+      if (!title) return;
+      const obj = {
+        id: uid('rew'),
+        icon: document.getElementById('inlineRewardIcon').value.trim() || '🎁',
+        title,
+        description: document.getElementById('inlineRewardDesc').value.trim(),
+        cost: Math.max(1, parseInt(document.getElementById('inlineRewardCost').value, 10) || 1),
+      };
+      appData.rewards.push(obj);
+      document.getElementById('inlineRewardTitle').value = '';
+      document.getElementById('inlineRewardDesc').value = '';
+      saveLocalState(true);
+      renderAll();
+      showToast(`🎁 已新增獎品「${obj.title}」（已依點數自動排序）`);
+    }
+
+    function applyQuickPoints(sign) {
+      const note = document.getElementById('manualNoteInput').value.trim();
+      const rawVal = Math.abs(parseInt(document.getElementById('manualDeltaInput').value, 10) || 0);
+      if (!note) {
+        showToast('請先輸入加點或扣點事由', 'error');
+        document.getElementById('manualNoteInput').focus();
+        return;
+      }
+      if (rawVal === 0) return;
+
+      const delta = sign * rawVal;
+      appData.config.currentPoints = Math.max(0, (Number(appData.config.currentPoints) || 0) + delta);
+      if (delta > 0) {
+        appData.config.totalEarnedPoints = (Number(appData.config.totalEarnedPoints) || 0) + delta;
+      }
+      appData.logs.push({
+        id: uid('log'),
+        timestamp: new Date().toISOString(),
+        type: 'adjust',
+        title: `媽媽調整：${note}`,
+        pointsDelta: delta,
+        balanceAfter: appData.config.currentPoints,
+      });
+      document.getElementById('manualNoteInput').value = '';
+      saveLocalState(true);
+      renderAll();
+      showToast(`⚡ 已記錄點數 ${delta > 0 ? '+' : ''}${delta} ★`);
+    }
+
+    function approveTask(taskId, silent = false) {
+      const t = (appData.tasks || []).find(x => x.id === taskId);
+      if (!t || t.status === 'approved') return;
+      const pts = Number(t.points) || 1;
+      t.status = 'approved';
+      t.approvedAt = new Date().toISOString();
+      appData.config.currentPoints = (Number(appData.config.currentPoints) || 0) + pts;
+      appData.config.totalEarnedPoints = (Number(appData.config.totalEarnedPoints) || 0) + pts;
+      appData.logs.push({
+        id: uid('log'),
+        timestamp: t.approvedAt,
+        type: 'earn',
+        title: `${t.title} ${t.detail}`,
+        pointsDelta: pts,
+        balanceAfter: appData.config.currentPoints,
+      });
+      if (!silent) {
+        saveLocalState(true);
+        renderAll();
+        triggerConfetti();
+        showToast(`✅ 核可成功！獲得 +${pts} ★`);
+      }
+    }
+
+    function approveAllPending() {
+      const list = (appData.tasks || []).filter(t => t.status === 'waiting_review');
+      if (list.length === 0) return;
+      list.forEach(t => approveTask(t.id, true));
+      saveLocalState(true);
+      renderAll();
+      triggerConfetti();
+      showToast(`⚡ 已一鍵核可 ${list.length} 項任務！`);
+    }
+
+    function rejectTask(taskId) {
+      const t = (appData.tasks || []).find(x => x.id === taskId);
+      if (!t) return;
+      t.status = 'pending';
+      t.completedAt = '';
+      saveLocalState(true);
+      renderAll();
+      showToast('已退回請孩子重新檢查');
+    }
+
+    // =========================================================================
+    // 13. 修改 / 刪除排程與單筆任務
+    // =========================================================================
+    function openEditPlanModal(planId) {
+      const p = (appData.plans || []).find(x => x.id === planId);
+      if (!p) return;
+      document.getElementById('editPlanId').value = p.id;
+      document.getElementById('editPlanTitle').value = p.title;
+      document.getElementById('editPlanStartDate').value = p.startDate;
+      document.getElementById('editPlanEndDate').value = p.endDate;
+      document.getElementById('editPlanUnit').value = p.unit || '回';
+      document.getElementById('editPlanTotalAmount').value = p.totalAmount;
+      document.getElementById('editPlanPoints').value = p.pointsPerTask;
+
+      editPlanSelectedSubject = p.subject || '數學';
+      editPlanRestDays = new Set(
+        p.restDays ? p.restDays.split(',').filter(x => x !== '').map(Number) : []
+      );
+      renderEditPlanSubjectPills();
+      renderEditPlanRestToggles();
+      document.getElementById('editPlanModal').classList.remove('hidden');
+    }
+
+    function renderEditPlanSubjectPills() {
+      const box = document.getElementById('editPlanSubjectPills');
+      box.innerHTML = '';
+      Object.keys(SUBJECTS).forEach(subj => {
+        const info = SUBJECTS[subj];
+        const active = subj === editPlanSelectedSubject;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `min-h-[36px] px-3 rounded-full text-xs font-black border-2 ${active ? 'text-white' : 'bg-white text-slate-600 border-slate-200'}`;
+        if (active) { btn.style.backgroundColor = info.color; btn.style.borderColor = info.color; }
+        btn.textContent = `${info.short} · ${subj}`;
+        btn.onclick = () => { editPlanSelectedSubject = subj; renderEditPlanSubjectPills(); };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderEditPlanRestToggles() {
+      const box = document.getElementById('editPlanRestToggles');
+      box.innerHTML = '';
+      WEEKDAYS_ZH.forEach((lbl, idx) => {
+        const rest = editPlanRestDays.has(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `min-h-[36px] rounded-xl text-xs font-black border ${rest ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-slate-600 border-slate-200'}`;
+        btn.textContent = lbl;
+        btn.onclick = () => {
+          if (editPlanRestDays.has(idx)) editPlanRestDays.delete(idx);
+          else editPlanRestDays.add(idx);
+          renderEditPlanRestToggles();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function submitEditPlanForm(e) {
+      e.preventDefault();
+      const planId = document.getElementById('editPlanId').value;
+      const p = (appData.plans || []).find(x => x.id === planId);
+      if (!p) return;
+
+      const newTitle = document.getElementById('editPlanTitle').value.trim();
+      const newStart = document.getElementById('editPlanStartDate').value;
+      const newEnd = document.getElementById('editPlanEndDate').value;
+      const newUnit = document.getElementById('editPlanUnit').value;
+      const newTotal = Math.max(1, parseInt(document.getElementById('editPlanTotalAmount').value, 10) || 1);
+      const newPts = Math.max(1, parseInt(document.getElementById('editPlanPoints').value, 10) || 1);
+      const mode = document.querySelector('input[name="editPlanMode"]:checked').value;
+
+      p.subject = editPlanSelectedSubject;
+      p.title = newTitle;
+      p.startDate = newStart;
+      p.endDate = newEnd;
+      p.unit = newUnit;
+      p.totalAmount = newTotal;
+      p.pointsPerTask = newPts;
+      p.restDays = [...editPlanRestDays].join(',');
+
+      if (mode === 'meta_only') {
+        appData.tasks.forEach(tk => {
+          if (tk.planId === planId && tk.status !== 'approved') {
+            tk.subject = editPlanSelectedSubject;
+            tk.title = newTitle;
+            tk.points = newPts;
+          }
+        });
+      } else if (mode === 'regenerate_all') {
+        const { items } = generateSplitItems(newStart, newEnd, newUnit, 1, newTotal, editPlanRestDays);
+        if (items.length === 0) { showToast('日期區間沒有可用學習日', 'error'); return; }
+        appData.tasks = appData.tasks.filter(tk => tk.planId !== planId);
+        items.forEach((it, idx) => {
+          appData.tasks.push({
+            id: uid(`t${idx}`),
+            planId,
+            date: it.date,
+            subject: editPlanSelectedSubject,
+            title: newTitle,
+            detail: it.detail,
+            points: newPts,
+            status: 'pending',
+            completedAt: '',
+            approvedAt: '',
+          });
+        });
+      } else {
+        const approvedTasks = appData.tasks.filter(tk => tk.planId === planId && tk.status === 'approved');
+        const unapprovedTasks = appData.tasks.filter(tk => tk.planId === planId && tk.status !== 'approved');
+        const remainCount = Math.max(1, unapprovedTasks.length);
+        const startNumber = approvedTasks.length + 1;
+
+        const { items } = generateSplitItems(newStart, newEnd, newUnit, startNumber, remainCount, editPlanRestDays);
+        if (items.length === 0) { showToast('日期區間沒有可用學習日', 'error'); return; }
+
+        appData.tasks = appData.tasks.filter(tk => !(tk.planId === planId && tk.status !== 'approved'));
+        items.forEach((it, idx) => {
+          appData.tasks.push({
+            id: uid(`t${idx}`),
+            planId,
+            date: it.date,
+            subject: editPlanSelectedSubject,
+            title: newTitle,
+            detail: it.detail,
+            points: newPts,
+            status: 'pending',
+            completedAt: '',
+            approvedAt: '',
+          });
+        });
+      }
+
+      saveLocalState(true);
+      closeModal('editPlanModal');
+      renderAll();
+      showToast(`✅ 排程「${newTitle}」已更新！`);
+    }
+
+    function openDeletePlanModal(planId) {
+      const p = (appData.plans || []).find(x => x.id === planId);
+      if (!p) return;
+      document.getElementById('deletePlanDesc').textContent = `確定要刪除「${p.title}」排程嗎？未完成的排程任務將會從月曆移除。`;
+      document.getElementById('deletePlanRemoveApproved').checked = false;
+      document.getElementById('deletePlanConfirmBtn').onclick = () => {
+        const removeApproved = document.getElementById('deletePlanRemoveApproved').checked;
+        appData.plans = appData.plans.filter(x => x.id !== planId);
+        if (removeApproved) {
+          appData.tasks = appData.tasks.filter(t => t.planId !== planId);
+        } else {
+          appData.tasks = appData.tasks.filter(t => !(t.planId === planId && t.status !== 'approved'));
+          appData.tasks.forEach(t => { if (t.planId === planId) t.planId = ''; });
+        }
+        saveLocalState(true);
+        closeModal('deletePlanModal');
+        renderAll();
+        showToast(`🗑️ 已刪除排程「${p.title}」`);
+      };
+      document.getElementById('deletePlanModal').classList.remove('hidden');
+    }
+
+    function openEditTaskModal(taskId) {
+      const tk = (appData.tasks || []).find(x => x.id === taskId);
+      if (!tk) return;
+      document.getElementById('editTaskId').value = tk.id;
+      document.getElementById('editTaskSubject').value = tk.subject;
+      document.getElementById('editTaskDate').value = tk.date;
+      document.getElementById('editTaskTitle').value = tk.title;
+      document.getElementById('editTaskDetail').value = tk.detail;
+      document.getElementById('editTaskPoints').value = tk.points;
+      document.getElementById('editTaskModal').classList.remove('hidden');
+    }
+
+    function submitEditTaskForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('editTaskId').value;
+      const tk = (appData.tasks || []).find(x => x.id === id);
+      if (!tk) return;
+      tk.subject = document.getElementById('editTaskSubject').value;
+      tk.date = document.getElementById('editTaskDate').value;
+      tk.title = document.getElementById('editTaskTitle').value.trim();
+      tk.detail = document.getElementById('editTaskDetail').value.trim();
+      tk.points = Math.max(1, parseInt(document.getElementById('editTaskPoints').value, 10) || 1);
+
+      saveLocalState(true);
+      closeModal('editTaskModal');
+      selectedDate = tk.date;
+      renderAll();
+      showToast('✅ 任務已修改並更新日期！');
+    }
+
+    function confirmDeleteSingleTask(taskId) {
+      const tk = (appData.tasks || []).find(x => x.id === taskId);
+      if (!tk) return;
+      showConfirmModal('🗑️', '刪除單日任務', `確定要刪除「${tk.title} (${tk.detail})」嗎？`, () => {
+        appData.tasks = appData.tasks.filter(x => x.id !== taskId);
+        saveLocalState(true);
+        renderAll();
+        showToast('🗑️ 已刪除該筆任務');
+      });
+    }
+
+    // =========================================================================
+    // 14. 集點規則與獎品 Modal CRUD
+    // =========================================================================
+    function openPointRuleModal(editId = '') {
+      if (!isMomMode) { openPinModal(() => openPointRuleModal(editId)); return; }
+      if (editId) {
+        const r = (appData.pointRules || []).find(x => x.id === editId);
+        if (!r) return;
+        document.getElementById('pointRuleModalTitle').textContent = '✏️ 編輯集點規則';
+        document.getElementById('pointRuleEditId').value = r.id;
+        document.getElementById('pointRuleIconInput').value = r.icon || '⭐';
+        document.getElementById('pointRuleTitleInput').value = r.title;
+        document.getElementById('pointRuleSubjectInput').value = r.subject || '全科通用';
+        document.getElementById('pointRulePointsInput').value = r.points;
+        document.getElementById('pointRuleDescInput').value = r.description || '';
+      } else {
+        document.getElementById('pointRuleModalTitle').textContent = '⭐ 新增集點規則';
+        document.getElementById('pointRuleEditId').value = '';
+        document.getElementById('pointRuleIconInput').value = '📘';
+        document.getElementById('pointRuleTitleInput').value = '';
+        document.getElementById('pointRuleSubjectInput').value = '全科通用';
+        document.getElementById('pointRulePointsInput').value = 1;
+        document.getElementById('pointRuleDescInput').value = '';
+      }
+      document.getElementById('pointRuleModal').classList.remove('hidden');
+    }
+
+    function submitPointRuleForm(e) {
+      e.preventDefault();
+      if (!Array.isArray(appData.pointRules)) appData.pointRules = [];
+      const editId = document.getElementById('pointRuleEditId').value;
+      const obj = {
+        id: editId || uid('rule'),
+        icon: document.getElementById('pointRuleIconInput').value.trim() || '⭐',
+        title: document.getElementById('pointRuleTitleInput').value.trim(),
+        subject: document.getElementById('pointRuleSubjectInput').value,
+        points: Math.max(1, parseInt(document.getElementById('pointRulePointsInput').value, 10) || 1),
+        description: document.getElementById('pointRuleDescInput').value.trim(),
+      };
+      if (editId) {
+        const idx = appData.pointRules.findIndex(x => x.id === editId);
+        if (idx >= 0) appData.pointRules[idx] = obj;
+      } else {
+        appData.pointRules.push(obj);
+      }
+      saveLocalState(true);
+      closeModal('pointRuleModal');
+      renderAll();
+      showToast(`⭐ 已儲存集點規則「${obj.title}」`);
+    }
+
+    function confirmDeletePointRule(id) {
+      showConfirmModal('🗑️', '刪除集點規則', '確定要刪除這項集點規則嗎？', () => {
+        appData.pointRules = (appData.pointRules || []).filter(r => r.id !== id);
+        saveLocalState(true);
+        renderAll();
+        showToast('已刪除集點規則');
+      });
+    }
+
+    function openRewardModal(editId = '') {
+      if (!isMomMode) { openPinModal(() => openRewardModal(editId)); return; }
+      if (editId) {
+        const r = (appData.rewards || []).find(x => x.id === editId);
+        if (!r) return;
+        document.getElementById('rewardModalTitle').textContent = '✏️ 編輯獎品';
+        document.getElementById('rewardEditId').value = r.id;
+        document.getElementById('rewardIconInput').value = r.icon || '🎁';
+        document.getElementById('rewardTitleInput').value = r.title;
+        document.getElementById('rewardDescInput').value = r.description || '';
+        document.getElementById('rewardCostInput').value = r.cost;
+      } else {
+        document.getElementById('rewardModalTitle').textContent = '🎁 新增獎品';
+        document.getElementById('rewardEditId').value = '';
+        document.getElementById('rewardIconInput').value = '🎁';
+        document.getElementById('rewardTitleInput').value = '';
+        document.getElementById('rewardDescInput').value = '';
+        document.getElementById('rewardCostInput').value = 5;
+      }
+      document.getElementById('rewardModal').classList.remove('hidden');
+    }
+
+    function submitRewardForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('rewardEditId').value;
+      const obj = {
+        id: editId || uid('rew'),
+        icon: document.getElementById('rewardIconInput').value.trim() || '🎁',
+        title: document.getElementById('rewardTitleInput').value.trim(),
+        description: document.getElementById('rewardDescInput').value.trim(),
+        cost: Math.max(1, parseInt(document.getElementById('rewardCostInput').value, 10) || 1),
+      };
+      if (editId) {
+        const idx = appData.rewards.findIndex(x => x.id === editId);
+        if (idx >= 0) appData.rewards[idx] = obj;
+      } else {
+        appData.rewards.push(obj);
+      }
+      saveLocalState(true);
+      closeModal('rewardModal');
+      renderAll();
+      showToast(`🎁 已儲存獎品「${obj.title}」（已依點數自動排序）`);
+    }
+
+    function confirmDeleteReward(id) {
+      showConfirmModal('🗑️', '刪除獎品', '確定要刪除這項獎品嗎？', () => {
+        appData.rewards = (appData.rewards || []).filter(r => r.id !== id);
+        saveLocalState(true);
+        renderAll();
+        showToast('已刪除獎品');
+      });
+    }
+
+    // =========================================================================
+    // 15. 設定與備份
+    // =========================================================================
+    function renderSettingsTab() {
+      const urlEl = document.getElementById('gasUrlInput');
+      if (urlEl) urlEl.value = gasUrl;
+      const autoEl = document.getElementById('autoSyncToggle');
+      if (autoEl) autoEl.checked = autoSyncEnabled;
+      const nameEl = document.getElementById('cfgChildName');
+      if (nameEl) nameEl.value = appData.config.childName || '';
+      const exNameEl = document.getElementById('cfgExamName');
+      if (exNameEl) exNameEl.value = appData.config.examName || '';
+      const exDateEl = document.getElementById('cfgExamDate');
+      if (exDateEl) exDateEl.value = appData.config.examDate || '';
+    }
+
+    function saveProfileForm(e) {
+      e.preventDefault();
+      appData.config.childName = document.getElementById('cfgChildName').value.trim() || 'Elio';
+      appData.config.examName = document.getElementById('cfgExamName').value.trim() || '期末考';
+      appData.config.examDate = document.getElementById('cfgExamDate').value;
+      saveLocalState(true);
+      renderAll();
+      showToast('✅ 基本資料已儲存！');
+    }
+
+    function submitChangePin(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('pinOldInput').value.trim();
+      const newP = document.getElementById('pinNewInput').value.trim();
+      const cfmP = document.getElementById('pinConfirmInput').value.trim();
+
+      if (oldP !== String(appData.config.momPin || '1234')) {
+        showToast('❌ 目前密碼輸入錯誤', 'error');
+        return;
+      }
+      if (!/^\d{4}$/.test(newP)) {
+        showToast('❌ 新密碼必須為 4 位數字', 'error');
+        return;
+      }
+      if (newP !== cfmP) {
+        showToast('❌ 兩次輸入的新密碼不一致', 'error');
+        return;
+      }
+      appData.config.momPin = newP;
+      document.getElementById('pinOldInput').value = '';
+      document.getElementById('pinNewInput').value = '';
+      document.getElementById('pinConfirmInput').value = '';
+      saveLocalState(true);
+      showToast('🔑 家長密碼已更新並同步！');
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `brothers_study_backup_${todayStr}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('📤 已匯出 JSON 備份檔');
+    }
+
+    function confirmResetDemo() {
+      showConfirmModal('🔄', '重載範例資料', '確定要清除目前資料並恢復為初始範例資料嗎？', () => {
+        appData = createSampleData();
+        saveLocalState(true);
+        renderAll();
+        showToast('🔄 已恢復為初始範例資料');
+      });
+    }
+
+    function openCodeGsModal() {
+      document.getElementById('codeGsModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 16. 通用 UI 工具
+    // =========================================================================
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function showConfirmModal(icon, title, message, onConfirm) {
+      document.getElementById('confirmIcon').textContent = icon;
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmOkBtn').onclick = () => {
+        closeModal('confirmModal');
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-full text-xs font-black shadow-lg animate-pop ${
+        type === 'error' ? 'bg-rose-600 text-white' : 'bg-brothers-navy text-brothers-gold'
+      }`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function triggerConfetti() {
+      const colors = ['#FDB913', '#071B34', '#F26B8A', '#2E9E5B', '#F58220'];
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = `${Math.random() * 100}vw`;
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.animationDelay = `${Math.random() * 0.3}s`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 2500);
+      }
+    }
+
+    // =========================================================================
+    // 17. 統一事件委派與啟動初始化 (保證任何按鈕都能即時回應)
+    // =========================================================================
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === 'complete') setTaskWaiting(id);
+      else if (action === 'undo') undoTaskWaiting(id);
+      else if (action === 'approve') approveTask(id);
+      else if (action === 'reject') rejectTask(id);
+      else if (action === 'edit-task') openEditTaskModal(id);
+      else if (action === 'delete-task') confirmDeleteSingleTask(id);
+      else if (action === 'edit-plan') openEditPlanModal(id);
+      else if (action === 'delete-plan') openDeletePlanModal(id);
+      else if (action === 'edit-rule') openPointRuleModal(id);
+      else if (action === 'delete-rule') confirmDeletePointRule(id);
+      else if (action === 'edit-reward') openRewardModal(id);
+      else if (action === 'delete-reward') confirmDeleteReward(id);
+      else if (action === 'redeem') confirmRedeem(id);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. 優先綁定頭像與檔案上傳事件
+      const avatarInput = document.getElementById('avatarFileInput');
+      if (avatarInput) {
+        avatarInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const tempImg = new Image();
+            tempImg.onload = () => {
+              const maxDim = 256;
+              let w = tempImg.width;
+              let h = tempImg.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(tempImg, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+              try {
+                localStorage.setItem(STORAGE_AVATAR_KEY, dataUrl);
+                initAvatar();
+                showToast('📷 頭像照片已更新並儲存！');
+              } catch (err) {
+                showToast('圖片儲存失敗，請選擇較小的圖片', 'error');
+              }
+            };
+            tempImg.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+      }
+
+      const importInput = document.getElementById('importJsonInput');
+      if (importInput) {
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (!parsed.config || !Array.isArray(parsed.tasks)) throw new Error('格式不符');
+              const rules = parsePointRulesFromConfig(parsed.config, parsed.pointRules);
+              appData = {
+                config: { ...appData.config, ...parsed.config, pointRulesJson: JSON.stringify(rules) },
+                plans: parsed.plans || [],
+                tasks: parsed.tasks.map(t => ({ ...t, status: normalizeTaskStatus(t.status) })),
+                rewards: parsed.rewards || [],
+                pointRules: rules,
+                logs: parsed.logs || [],
+              };
+              saveLocalState(true);
+              renderAll();
+              showToast('📥 備份資料還原成功！');
+            } catch (err) {
+              showToast('❌ 備份檔格式錯誤', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+      }
+
+      // 2. 優先綁定四格方塊 PIN 碼輸入
+      bindFourBoxPinGroup('.mom-inline-pin', 'momInlinePinError', () => {
+        isMomMode = true;
+        showToast('🔓 媽媽模式已解鎖！');
+        renderAll();
+      });
+      bindFourBoxPinGroup('.modal-pin-box', 'pinErrorMsg', () => {
+        isMomMode = true;
+        closeModal('pinModal');
+        showToast('🔓 媽媽模式已解鎖！');
+        renderAll();
+        if (typeof afterPinCallback === 'function') {
+          const fn = afterPinCallback;
+          afterPinCallback = null;
+          fn();
+        }
+      });
+
+      // 3. 載入資料並啟動畫面
+      initAvatar();
+      loadLocalState();
+      switchTab('calendar');
+
+      if (gasUrl && autoSyncEnabled) {
+        pullFromSheet(false);
+      } else if (gasUrl) {
+        updateSyncBadges('connected', '已設定網址（手動同步）');
+      }
+    });
+  </script>
+</body>
+</html>
